@@ -5,6 +5,7 @@ Animated HTML deck with a synced presenter view. Speaking order: Ayush → Naman
 - Presenter view (drives the slides): https://raw.githack.com/ayushgawai/smokesentry-talk/main/presenter.html
 - Slides (audience): https://raw.githack.com/ayushgawai/smokesentry-talk/main/deck.html
 - Talk guide (full script and Q&A): https://raw.githack.com/ayushgawai/smokesentry-talk/main/guide.html
+- PDF export of the slides (for Canvas): `SmokeSentry_Group6_slides.pdf`
 
 How to present: open `presenter.html`, press **O** to open the audience window, drag it to the projector
 and press **F** there. Arrow keys, Space or a clicker move both windows (same browser). Moving in the
