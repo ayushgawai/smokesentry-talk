@@ -12,6 +12,6 @@ and press **F** there. Arrow keys, Space or a clicker move both windows (same br
 audience window also moves the presenter view.
 
 Files: `deck.html` (slides), `talk.js` (script, timings, Q&A, one entry per slide), `presenter.html`,
-`guide.html`, `img/` (report figures, Grad-CAM figures, FIgLib frames, logo). Every number comes from the
+`guide.html`, `img/` (report figures, Grad-CAM panels, FIgLib frames and tile crops, logo) and `img/replay/` (frames for the animated replay, driven by the real GRU T=8 and encoder outputs embedded in `deck.html`). Every number comes from the
 project's `runs/*/metrics_*.json`, latency JSONs, `index/stats.json` or the final report.
 Code: https://github.com/NAMAN-CHHEDA/smokesentry · Demo video: https://youtu.be/-1KdbJYoFGY
