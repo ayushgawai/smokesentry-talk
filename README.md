@@ -1,12 +1,16 @@
-# SmokeSentry final talk (DATA 255, Group 6)
+# SmokeSentry final presentation (DATA 255, Group 6)
 
-HTML slides in the same framework as our earlier `data255-talk` deck. Open via githack:
+Animated HTML deck with a synced presenter view. Speaking order: Ayush → Naman → Mansi → Manav.
 
-- Slides: https://raw.githack.com/ayushgawai/smokesentry-talk/main/deck.html
-- Presenter view (script, timers, Q&A): https://raw.githack.com/ayushgawai/smokesentry-talk/main/presenter.html
-- Guide: https://raw.githack.com/ayushgawai/smokesentry-talk/main/guide.html
+- Presenter view (drives the slides): https://raw.githack.com/ayushgawai/smokesentry-talk/main/presenter.html
+- Slides (audience): https://raw.githack.com/ayushgawai/smokesentry-talk/main/deck.html
+- Talk guide (full script and Q&A): https://raw.githack.com/ayushgawai/smokesentry-talk/main/guide.html
 
-Current content: Ayush's part (data, evaluation protocol, latency, live replay demo).
-To add your part: add `<section class="slide" data-who="<you>">` blocks to `deck.html` and matching
-entries (title, who, secs, say, left, qa) to `talk.js` in the same order. Every number must come from a
-`runs/*/metrics_*.json`, `runs/latency_*.json` or `index/stats.json` file on the team Drive.
+How to present: open `presenter.html`, press **O** to open the audience window, drag it to the projector
+and press **F** there. Arrow keys, Space or a clicker move both windows (same browser). Moving in the
+audience window also moves the presenter view.
+
+Files: `deck.html` (slides), `talk.js` (script, timings, Q&A, one entry per slide), `presenter.html`,
+`guide.html`, `img/` (report figures, Grad-CAM figures, FIgLib frames, logo). Every number comes from the
+project's `runs/*/metrics_*.json`, latency JSONs, `index/stats.json` or the final report.
+Code: https://github.com/NAMAN-CHHEDA/smokesentry · Demo video: https://youtu.be/-1KdbJYoFGY

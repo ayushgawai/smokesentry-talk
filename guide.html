@@ -8,11 +8,11 @@
 <style>
 body{margin:0;background:#f5f7fb;color:#0f172a;font:17px/1.6 Inter,system-ui,sans-serif}
 main{max-width:900px;margin:0 auto;padding:40px 24px 80px}
-.kicker{font:600 13px 'Space Grotesk';letter-spacing:.2em;text-transform:uppercase;color:#0d9488}
+.kicker{font:600 13px 'Space Grotesk';letter-spacing:.2em;text-transform:uppercase;color:#ea580c}
 h1{font:700 40px/1.1 'Space Grotesk';margin:10px 0 8px;letter-spacing:-.02em}
 h2{font:700 26px 'Space Grotesk';margin:40px 0 10px}
 h3{font:700 20px 'Space Grotesk';margin:26px 0 6px}
-.btns a{display:inline-block;margin:14px 10px 0 0;padding:10px 16px;border-radius:10px;background:#0d9488;color:#fff;text-decoration:none;font-weight:600}
+.btns a{display:inline-block;margin:14px 10px 0 0;padding:10px 16px;border-radius:10px;background:#ea580c;color:#fff;text-decoration:none;font-weight:600}
 .btns a.alt{background:#fff;color:#0f172a;border:1px solid rgba(15,23,42,.15)}
 .card{background:#fff;border:1px solid rgba(15,23,42,.12);border-radius:16px;padding:18px 22px;margin:12px 0}
 .who{font:600 13px 'Space Grotesk';letter-spacing:.14em;text-transform:uppercase}
@@ -25,29 +25,35 @@ details p{color:#334155;margin:6px 0 0}
 </head>
 <body>
 <main>
- <div class="kicker">DATA 255 · Fall 2026 · SmokeSentry final talk</div>
- <h1>Talk guide: script and likely questions</h1>
- <p>Everything here is generated from <code>talk.js</code>, the same file the presenter view reads. Every number comes from a <code>runs/*/metrics_*.json</code>, <code>runs/latency_*.json</code> or <code>index/stats.json</code> file in the team Drive folder.</p>
+ <div class="kicker">DATA 255 · Group 6 · SmokeSentry final presentation</div>
+ <h1>Talk guide: full script and likely questions</h1>
+ <p>Generated from <code>talk.js</code>, the same file the presenter view reads. Order: Ayush → Naman → Mansi → Manav, with no back and forth. Every number comes from the run files on the team Drive or the final report.</p>
  <div class="btns"><a href="presenter.html">Open presenter view</a><a class="alt" href="deck.html">Open slides</a></div>
  <h2 id="run">How to run it</h2>
  <ul>
-  <li>Open <b>presenter.html</b> on your laptop and press <b>O</b> to open the audience window; drag it to the projector and press <b>F</b> for full screen.</li>
-  <li>Arrow keys or Space move both windows together (same browser). The timer starts on the first advance.</li>
-  <li>Live demo: <code>python -m smokesentry.app.server --data-root &lt;demo data&gt; --runs-root &lt;runs&gt;</code>, open <code>http://127.0.0.1:8000</code>, pick split <i>test</i>, fire <code>20190930_FIRE_om-s-mobo-c</code>, run <code>temporal-gru-dinov2s-frozen-v1-T8-s2-20261123</code>, detector <code>det-yolo11s-dfire-figlib-s0-20261116</code>, speed 200, play; then switch the run to <code>encoder-dinov2s-frozen-s0-20261117</code> to show the tile grid. Backup video: <code>demo/smokesentry_demo_backup.mp4</code> on the team Drive.</li>
+  <li>On the presenting laptop, open <b>presenter.html</b>. Press <b>O</b> (or the button) to open the audience window, drag it to the projector and press <b>F</b> there for full screen. Allow pop-ups if the browser asks.</li>
+  <li>Arrow keys, Space, PageUp and PageDown (most clickers) move both windows together. Clicking or keying in the audience window also moves the presenter view. Both must be open in the same browser.</li>
+  <li>The timer starts on the first advance. The header shows total time, the current speaker's time and whether you are ahead of or behind plan.</li>
+  <li>Handing over: each speaker's last slide ends with a handoff line (yellow box). The next person starts with "Thanks, …".</li>
+  <li>Live demo (slide 6): <code>python -m smokesentry.app.server --data-root &lt;demo data&gt; --runs-root &lt;runs&gt;</code>, then open <code>http://127.0.0.1:8000</code> in a tab beforehand. Pick split <i>test</i>, fire <code>20190930_FIRE_om-s-mobo-c</code>, run <code>temporal-gru-dinov2s-frozen-v1-T8-s2-20261123</code>, detector on, speed 200, play. Then switch the run to <code>encoder-dinov2s-frozen-s0-20261117</code> to show the tile grid. Backup: <a href="https://youtu.be/-1KdbJYoFGY">youtu.be/-1KdbJYoFGY</a>.</li>
  </ul>
  <h2 id="who">Who says what</h2>
+ <div id="sum"></div>
  <div id="script"></div>
 </main>
 <script src="talk.js"></script>
 <script>
-const T = window.TALK, esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T = window.TALK, esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fmt = s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+const tot = {}; T.slides.forEach(s => tot[s.who] = (tot[s.who]||0) + s.secs);
+document.getElementById('sum').innerHTML = '<div class="card">' + Object.entries(T.speakers).map(([k,p]) => `<div class="who" style="color:${p.color};margin:4px 0">${esc(p.name)} · ${esc(p.part)} · ${fmt(tot[k]||0)}</div>`).join('') + `<p style="margin:8px 0 0">Total ${fmt(T.slides.reduce((a,s)=>a+s.secs,0))}, then Q&amp;A.</p></div>`;
 document.getElementById('script').innerHTML = T.slides.map((s, i) => { const p = T.speakers[s.who]; return `
  <div class="card"><div class="who" style="color:${p.color}">${i + 1} · ${esc(p.name)} · ${fmt(s.secs)}</div>
  <h3>${esc(s.title)}</h3>
+ ${s.cue ? `<p style="color:#2563eb"><b>Stage:</b> ${esc(s.cue)}</p>` : ''}
  <div class="say">${s.say.map(t => `<p>${esc(t)}</p>`).join('')}</div>
- <p><b>Left out on purpose</b></p><ul class="left">${s.left.map(t => `<li>${esc(t)}</li>`).join('')}</ul>
- <p><b>Likely questions</b></p>${s.qa.map(q => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join('')}
+ ${s.handoff ? `<p style="color:#b45309"><b>${esc(s.handoff)}</b></p>` : ''}
+ ${s.qa.length ? `<p><b>Likely questions</b></p>` + s.qa.map(q => `<details><summary>${esc(q.q)}</summary><p>${esc(q.a)}</p></details>`).join('') : ''}
  </div>`; }).join('');
 </script>
 </body>

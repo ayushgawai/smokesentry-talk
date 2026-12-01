@@ -3,265 +3,733 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SmokeSentry · Final Talk</title>
+<title>SmokeSentry · Final Presentation · DATA 255 Group 6</title>
+<link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Same framework and light theme as our DATA 255 talk deck (data255-talk). */
+:root{
+  --bg:#070b14;--bg2:#0c1322;--card:#111a2d;--card2:#16213a;--line:rgba(148,163,184,.16);
+  --ink:#eef3ff;--muted:#9aabc9;--dim:#64748b;
+  --ember:#ff7a30;--ember2:#ffb547;--good:#4ade80;--bad:#fb7185;
+  --ayush:#2dd4bf;--naman:#fbbf24;--mansi:#f472b6;--manav:#60a5fa;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#e9edf3;font-family:Inter,system-ui,sans-serif;overflow:hidden}
-#stage{--bg:#f5f7fb;--panel:#ffffff;--panel2:#eef2f8;--line:rgba(15,23,42,.12);--ink:#0f172a;--muted:#475569;--dim:#64748b;
- --teal:#0d9488;--blue:#2563eb;--amber:#d97706;--pink:#db2777;--coral:#e11d48;--violet:#7c3aed;--green:#16a34a;--ember:#ea580c;
- position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;overflow:hidden;color:var(--ink);
- background:radial-gradient(1100px 650px at 85% -15%,#ffedd5 0%,transparent 60%),radial-gradient(900px 600px at -10% 115%,#ccfbf1 0%,transparent 55%),var(--bg)}
-#stage::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
- background-image:linear-gradient(rgba(15,23,42,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.05) 1px,transparent 1px);background-size:40px 40px;
- -webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse at 50% 40%,#000 30%,transparent 80%)}
-.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s .55s}
-.slide.active{opacity:1;visibility:visible;transition:opacity .55s ease}
-.pad{position:absolute;inset:60px 84px 88px}
-.kicker{font:600 15px/1.2 'Space Grotesk',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--teal)}
-h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.02em}
-h2.t{font-size:48px;line-height:1.06;margin-top:12px;font-weight:700}
-.muted{color:var(--muted)}.dim{color:var(--dim)}
-.teal{color:var(--teal)}.ember{color:var(--ember)}.coral{color:var(--coral)}.blue{color:var(--blue)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 26px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 30px rgba(15,23,42,.07)}
-.chip{display:inline-block;font:600 13px/1 'Space Grotesk';letter-spacing:.06em;text-transform:uppercase;padding:7px 11px;border-radius:999px;background:rgba(13,148,136,.1);color:var(--teal);border:1px solid rgba(13,148,136,.35)}
-.note{font-size:15px;color:var(--dim);line-height:1.45}
-.row{display:flex;gap:22px}
+html,body{height:100%;background:#000;overflow:hidden}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink)}
+#viewport{position:fixed;inset:0;display:grid;place-items:center}
+#stage{position:relative;width:1600px;height:900px;flex:none;transform-origin:center center;background:var(--bg);overflow:hidden}
+.slide{position:absolute;inset:0;padding:64px 88px 80px;opacity:0;visibility:hidden;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1),visibility 0s .6s;transform:scale(1.015);
+  background:radial-gradient(1200px 600px at 100% -10%,rgba(255,122,48,.09),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(96,165,250,.07),transparent 60%),var(--bg)}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1),visibility 0s}
+.kicker{display:flex;align-items:center;gap:12px;font:600 15px 'Space Grotesk';letter-spacing:.22em;text-transform:uppercase;color:var(--c,var(--ember))}
+.kicker::before{content:"";width:34px;height:3px;border-radius:2px;background:var(--c,var(--ember))}
+h1{font:700 104px/0.95 'Space Grotesk';letter-spacing:-.035em}
+h2{font:700 54px/1.05 'Space Grotesk';letter-spacing:-.025em;margin-top:14px;max-width:1340px}
+h3{font:700 26px/1.2 'Space Grotesk';letter-spacing:-.01em}
+p{color:var(--muted);font-size:22px;line-height:1.5}
+.em{background:linear-gradient(90deg,var(--ember),var(--ember2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .mono{font-family:'JetBrains Mono',monospace}
-.a{opacity:0}
-.slide.active .a{animation:rise .8s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
-.slide.active .grow>i{animation:grow 1.3s cubic-bezier(.2,.8,.2,1) var(--d,0s) both}
-@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-@keyframes grow{from{width:0}}
-.static .a{animation:none!important;opacity:1!important}
-.static .grow>i{animation:none!important}
-.stat .n{font:700 50px/1 'Space Grotesk';letter-spacing:-.03em}
-.stat .l{font-size:16px;color:var(--muted);margin-top:10px;line-height:1.35}
-/* split table */
-.split{display:grid;grid-template-columns:200px 70px 1fr 74px;gap:12px 14px;align-items:center;font-size:18px}
-.split .h{font:600 13px 'Space Grotesk';letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-.split .r{text-align:right;font-variant-numeric:tabular-nums}
-.split .tr{height:14px;border-radius:7px;background:rgba(148,163,184,.15);overflow:hidden}
-.split .tr i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#99f6e4,var(--teal))}
-.split .tr.ho i{background:linear-gradient(90deg,#fed7aa,var(--ember))}
-/* steps */
-.step{flex:1;display:flex;flex-direction:column;gap:14px;min-height:290px}
-.step .b{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font:700 20px 'Space Grotesk';color:#fff;background:var(--ember)}
-.step b{font:700 24px 'Space Grotesk'}
-.step p{font-size:18px;line-height:1.45;color:#334155}
-.step.dark{background:#0f172a;border-color:#0f172a}.step.dark b{color:#fff}.step.dark p{color:#cbd5e1}
-.met{display:grid;grid-template-columns:170px 1fr;gap:26px 24px;font-size:24px;align-items:center}
-.met .k{font:700 24px 'Space Grotesk';color:var(--ember)}
-/* latency bars */
-.lat{display:grid;grid-template-columns:300px 1fr 110px;gap:16px 16px;align-items:center;font-size:19px}
-.lat .tr{height:30px;border-radius:8px;background:rgba(148,163,184,.13);overflow:hidden}
-.lat .tr i{display:block;height:100%;border-radius:8px}
-.lat .v{font:700 22px 'Space Grotesk';text-align:right;font-variant-numeric:tabular-nums}
-.lat .g{font:600 13px 'Space Grotesk';letter-spacing:.14em;text-transform:uppercase;color:var(--dim);grid-column:1/-1;margin-top:6px}
-/* demo */
-.shot{position:absolute;left:0;top:132px;width:790px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 10px 30px rgba(15,23,42,.12)}
+.row{display:flex;gap:28px}
+.col{display:flex;flex-direction:column;gap:18px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:24px 26px}
+.paper{background:#f8fafc;border-radius:20px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.paper img{display:block;width:100%;border-radius:10px}
+.stat b{display:block;font:700 56px/1 'Space Grotesk';letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.stat>span{display:block;color:var(--muted);font-size:18px;margin-top:8px;line-height:1.35}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:17px;color:#d6e0f5}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c,var(--ember))}
+.note{font-size:15px;color:var(--dim);line-height:1.45}
+.lbl{font:600 13px 'Space Grotesk';letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.tag{display:inline-block;font:700 13px 'Space Grotesk';letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:8px;background:rgba(255,122,48,.14);color:var(--ember2)}
+.big .card{padding:32px 30px;min-height:250px}.big h3{font-size:30px}.big p{font-size:20px!important}.big2 p{font-size:24px!important}.big2 h3{font-size:32px}.big2 .card{padding:34px 34px}
+.credit .card{padding:30px 30px;min-height:200px}.credit p{font-size:21px!important;line-height:1.55}.credit h3{font-size:30px}
+.team .card{padding:30px}.team p{font-size:20px!important}
+.good{color:var(--good)}.bad{color:var(--bad)}.w{color:#fff}
+.who{position:absolute;left:88px;bottom:28px;display:flex;align-items:center;gap:10px;font:600 15px 'Space Grotesk';letter-spacing:.08em;color:var(--muted);z-index:3}
+.who i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.num{position:absolute;right:88px;bottom:28px;font:600 15px 'Space Grotesk';color:var(--dim);font-variant-numeric:tabular-nums;z-index:3}
+#prog{position:absolute;left:0;right:0;bottom:0;height:5px;display:flex;z-index:5}
+#prog div{flex:1;opacity:.18;transition:opacity .4s}
+#prog div.done{opacity:.9}
+/* animation primitives: only run on the active slide */
+.a{opacity:0;transform:translateY(22px)}
+.slide.on .a{animation:up .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0) * 1s)}
+.a.r{transform:translateX(30px)}.a.z{transform:scale(.93)}
+@keyframes up{to{opacity:1;transform:none}}
+.bar{transform-origin:left center;transform:scaleX(0)}
+.slide.on .bar{animation:gx 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0) * 1s)}
+@keyframes gx{to{transform:scaleX(1)}}
+.vbar{transform-origin:center bottom;transform:scaleY(0)}
+.slide.on .vbar{animation:gy 1.1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--d,0) * 1s)}
+@keyframes gy{to{transform:scaleY(1)}}
+.draw{stroke-dasharray:var(--len,1200);stroke-dashoffset:var(--len,1200)}
+.slide.on .draw{animation:draw 1.4s ease forwards;animation-delay:calc(var(--d,0) * 1s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+.kb{transform:scale(1.12)}
+.slide.on .kb{animation:kb 18s ease-out forwards}
+@keyframes kb{to{transform:scale(1)}}
+.pulse{animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.tile{position:absolute;border:1px solid rgba(255,255,255,.28);opacity:0}
+.slide.on .tile{animation:fadein .4s ease forwards;animation-delay:calc(var(--d,0) * 1s)}
+.tile.hot{border:2px solid var(--ember2);background:rgba(255,122,48,.32);box-shadow:inset 0 0 30px rgba(255,181,71,.5)}
+@keyframes fadein{to{opacity:1}}
+/* static mode: the presenter's "next slide" preview */
+.static .a,.static .bar,.static .vbar,.static .draw,.static .kb,.static .tile{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}
+.static .slide{transition:none}
+@media (prefers-reduced-motion:reduce){.a,.bar,.vbar,.draw,.kb,.tile{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
+.shot{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55)}
 .shot img{display:block;width:100%}
-.watch{display:flex;gap:16px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line)}
-.watch:last-child{border:0}
-.watch .i{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;font:700 18px 'Space Grotesk';color:#fff;background:var(--ember)}
-.watch b{font:700 21px 'Space Grotesk';display:block;margin-bottom:4px}
-.watch span{font-size:17.5px;color:var(--muted);line-height:1.4}
-.live{display:inline-flex;align-items:center;gap:8px;font:700 14px 'Space Grotesk';letter-spacing:.14em;color:var(--coral)}
-.live::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--coral);animation:blink 1.4s steps(2) infinite}
-@keyframes blink{50%{opacity:.25}}
-.flowp{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px}
-.flowp span{padding:9px 11px;border-radius:10px;background:rgba(13,148,136,.08);border:1px solid rgba(13,148,136,.3);font-size:15px;white-space:nowrap}
-.flowp i{font-style:normal;color:var(--teal);font-weight:700}
-/* HUD */
-#hud{position:absolute;left:84px;right:84px;bottom:22px;height:30px;display:flex;align-items:center;justify-content:space-between;font-size:15px;color:var(--muted);z-index:20;pointer-events:none}
-#hud .who{display:flex;align-items:center;gap:10px}
-#hud .dot{width:10px;height:10px;border-radius:50%;box-shadow:0 0 12px currentColor}
-#prog{position:absolute;left:0;right:0;bottom:0;height:5px;display:flex;gap:2px;z-index:20}
-#prog i{flex:1;opacity:.22;transition:opacity .4s}
-#prog i.on{opacity:1}
+.tiles{position:absolute;inset:0}
+pre.code{font:15.5px/1.6 'JetBrains Mono',monospace;color:#cbd5e1;background:#0a1020;border:1px solid var(--line);border-radius:18px;padding:44px 22px 18px;position:relative;white-space:pre;overflow:hidden}
+pre.code::before{content:attr(data-file);position:absolute;left:18px;top:13px;font:600 12.5px 'JetBrains Mono';color:var(--dim)}
+.k1{color:#c084fc}.k2{color:#7dd3fc}.k3{color:#64748b;font-style:italic}.k4{color:#fbbf24}.k5{color:#86efac}
+.pipe{display:flex;align-items:stretch}
+.node{flex:1;text-align:center;padding:22px 12px;border-radius:18px;background:var(--card2);border:1px solid var(--line)}
+.node b{display:block;font:700 21px 'Space Grotesk';margin-top:10px}
+.node span{display:block;font-size:15px;color:var(--muted);margin-top:6px;line-height:1.35}
+.node .ic{font-size:34px;line-height:1}
+.arrow{width:46px;display:grid;place-items:center;color:var(--ember);font-size:28px}
+table.t{border-collapse:collapse;width:100%;font-size:17px}
+table.t th{font:600 13px 'Space Grotesk';letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+table.t td{padding:9px 10px;border-bottom:1px solid rgba(148,163,184,.08);color:#d6e0f5;vertical-align:top;line-height:1.35}
+a{color:var(--ember2)}
 </style>
 </head>
 <body>
-<div id="stage">
+<div id="viewport"><div id="stage">
 
-<!-- 1 · DATA -->
-<section class="slide" data-who="ayush">
- <div class="pad">
-  <div class="kicker a">Data · HPWREN FIgLib</div>
-  <h2 class="t a" style="--d:.1s">524 fire sequences, split <span class="teal">by fire</span>, never by frame</h2>
-  <div class="card a" style="--d:.25s;position:absolute;left:0;top:140px;width:640px">
-   <div class="split">
-    <span class="h">split</span><span class="h r">fires</span><span class="h">frames</span><span class="h r">smoke</span>
-    <span>train</span><span class="r">176</span><div class="tr grow" style="--d:.4s"><i style="width:89%"></i></div><span class="r">50.4%</span>
-    <span>val</span><span class="r">64</span><div class="tr grow" style="--d:.45s"><i style="width:33%"></i></div><span class="r">50.4%</span>
-    <span>test</span><span class="r">57</span><div class="tr grow" style="--d:.5s"><i style="width:29%"></i></div><span class="r">50.9%</span>
-    <span>check <span class="dim">(9 boxed)</span></span><span class="r">9</span><div class="tr grow" style="--d:.55s"><i style="width:4%"></i></div><span class="r">50.7%</span>
-    <span>test2 <span class="dim">(2022+)</span></span><span class="r">192</span><div class="tr ho grow" style="--d:.6s"><i style="width:100%"></i></div><span class="r">50.8%</span>
-    <span>omitted <span class="dim">(mono)</span></span><span class="r">26</span><div class="tr ho grow" style="--d:.65s"><i style="width:13%"></i></div><span class="r">51.6%</span>
-   </div>
-   <p class="note" style="margin-top:18px">Bars: frames per split (test2 = 15,440). Fires hashed into splits with seed 255; all cameras of a fire stay together. Labels are per frame (offset ≥ 0 = smoke); no smoke masks are public.</p>
+<!-- ============================ AYUSH ============================ -->
+
+<!-- 1 Title -->
+<section class="slide" data-who="ayush" style="padding:0">
+  <div style="position:absolute;inset:0;overflow:hidden"><img class="kb" src="img/fire_plus10.jpg" alt="" style="position:absolute;left:380px;top:0;width:1600px;height:900px;object-fit:cover;transform-origin:1108px 285px"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#070b14 0%,#070b14 24%,rgba(7,11,20,.85) 45%,rgba(7,11,20,.05) 62%,rgba(7,11,20,.25) 100%)"></div>
+  <div style="position:absolute;left:96px;top:130px;width:900px">
+    <div class="a" style="--d:.1;display:flex;align-items:center;gap:18px"><img src="img/logo.png" alt="" style="height:78px"><span class="kicker" style="--c:var(--ember2)">DATA 255 · Group 6</span></div>
+    <h1 class="a" style="--d:.3;margin-top:26px">Smoke<span class="em">Sentry</span></h1>
+    <p class="a" style="--d:.6;font-size:34px;color:#e6edff;margin-top:22px;font-weight:500">See the smoke before it becomes the fire.</p>
+    <p class="a" style="--d:.8;margin-top:14px;font-size:22px;max-width:760px">Early wildfire smoke detection from mountaintop cameras, learned from frame-level labels only, with temporal models that treat time as evidence.</p>
+    <div class="a" style="--d:1.1;display:flex;gap:12px;flex-wrap:wrap;margin-top:44px">
+      <span class="chip" style="--c:var(--ayush)"><i></i>Ayush Gawai</span>
+      <span class="chip" style="--c:var(--naman)"><i></i>Naman Chheda</span>
+      <span class="chip" style="--c:var(--mansi)"><i></i>Mansi Verma</span>
+      <span class="chip" style="--c:var(--manav)"><i></i>Manav Patel</span>
+    </div>
   </div>
-  <div class="card a" style="--d:.5s;position:absolute;left:0;top:612px;width:640px;height:152px">
-   <span class="chip">Preprocessing, once per frame</span>
-   <div class="flowp">
-    <span>raw frame</span><i>→</i><span>resize 1392 × 1856</span><i>→</i><span>crop sky, 352 px</span><i>→</i><span>45 tiles · 224 px</span><i>→</i><span>cached features</span>
-   </div>
+  <div class="a" style="--d:1.6;position:absolute;left:998px;top:200px;text-align:center;width:220px">
+    <svg width="170" height="170" viewBox="0 0 170 170"><circle cx="85" cy="85" r="70" fill="none" stroke="#ffb547" stroke-width="3" stroke-dasharray="8 8" class="pulse"/></svg>
+    <div style="font:600 14px 'Space Grotesk';letter-spacing:.16em;color:#ffb547;margin-top:2px;text-shadow:0 2px 8px #000">+10 MIN AFTER IGNITION</div>
   </div>
-  <div class="a" style="--d:.35s;position:absolute;right:0;top:140px;width:740px">
-   <div style="position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line)">
-    <img src="img/frame_tiles.jpg" alt="Processed FIgLib frame, 10 minutes after ignition, with the 45-tile grid drawn on top; the two tiles over the plume are highlighted" style="display:block;width:100%">
-    <svg viewBox="0 0 1856 1040" style="position:absolute;inset:0;width:100%;height:100%" id="tilegrid"></svg>
-   </div>
-   <p class="note" style="margin-top:8px">Orange: the two tiles our encoder scores 1.0, ten minutes after ignition (test fire).</p>
-  </div>
-  <div class="row" style="position:absolute;right:0;top:612px;width:740px">
-   <div class="card stat a" style="--d:.55s;flex:1"><div class="n teal">41,447</div><div class="l">frames, ~80 per fire, one per minute</div></div>
-   <div class="card stat a" style="--d:.65s;flex:1"><div class="n coral">0.670</div><div class="l">F1 of “always smoke” on val</div></div>
-   <div class="card stat a" style="--d:.75s;flex:1"><div class="n ember">98</div><div class="l">fires with missing frames, kept as gaps</div></div>
-  </div>
- </div>
+  <div class="note a" style="--d:1.8;position:absolute;right:40px;bottom:28px;color:#cbd5e1;text-shadow:0 2px 8px #000">HPWREN camera om-s-mobo-c, 30 Sep 2019 · a FIgLib test fire</div>
 </section>
 
-<!-- 2 · EVALUATION -->
+<!-- 2 Problem -->
 <section class="slide" data-who="ayush">
- <div class="pad">
-  <div class="kicker a">Evaluation protocol</div>
-  <h2 class="t a" style="--d:.1s">Every setting is chosen on validation; <span class="ember">test is scored once</span></h2>
+  <div class="kicker a">The problem</div>
+  <h2 class="a" style="--d:.15">A wildfire starts as <span class="em">a few pixels</span> on a distant ridge.</h2>
+  <div class="row" style="margin-top:40px;align-items:flex-start">
+    <div class="shot a z" style="--d:.4;width:900px">
+      <img src="img/fire_plus3.jpg" alt="Camera frame three minutes after ignition">
+      <svg viewBox="0 0 1600 896" style="position:absolute;inset:0;width:100%;height:100%">
+        <circle cx="800" cy="304" r="62" fill="none" stroke="#ffb547" stroke-width="5" class="draw" style="--len:400;--d:1.2"/>
+        <line x1="858" y1="284" x2="1060" y2="200" stroke="#ffb547" stroke-width="3" class="draw" style="--len:240;--d:2"/>
+      </svg>
+      <div class="a" style="--d:2.3;position:absolute;right:26px;top:36px;width:270px;height:170px;border-radius:14px;border:3px solid #ffb547;background:url(img/fire_plus3.jpg) 50% 33.9%/1350% auto no-repeat;box-shadow:0 10px 40px rgba(0,0,0,.6)"></div>
+      <div class="a" style="--d:2.5;position:absolute;right:26px;top:214px;font:600 15px 'Space Grotesk';color:#ffb547;letter-spacing:.1em;text-shadow:0 2px 8px #000">+3 MIN · ZOOMED 4×</div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card stat a r" style="--d:.8"><b>1 <span style="font-size:28px">frame / min</span></b><span>per camera, across hundreds of cameras. Nobody can watch every feed.</span></div>
+      <div class="card stat a r" style="--d:1.1"><b class="bad">~1 in 5</b><span>alerts showed real smoke in a field test of a camera detector (Govil et al., 2020)</span></div>
+      <div class="card stat a r" style="--d:1.4"><b style="font-size:38px">Clouds · haze · glare</b><span>look like smoke in a single frame. The alarm must be early <i>and</i> rarely wrong.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Question + pipeline -->
+<section class="slide" data-who="ayush">
+  <div class="kicker a">Research question</div>
+  <h2 class="a" style="--d:.15">Does a <span class="em">window of frames</span> confirm smoke better than one frame, and does a liquid network beat LSTM and GRU?</h2>
+  <div class="pipe" style="margin-top:56px">
+    <div class="node a" style="--d:.5"><div class="ic">📷</div><b>Camera frame</b><span>1 per minute<br>1856 × 1040</span></div>
+    <div class="arrow a" style="--d:.7">→</div>
+    <div class="node a" style="--d:.8"><div class="ic">▦</div><b>45 tiles</b><span>224 px, stride 204<br>small plumes stay visible</span></div>
+    <div class="arrow a" style="--d:1">→</div>
+    <div class="node a" style="--d:1.1;border-color:rgba(96,165,250,.5)"><div class="ic">🧠</div><b>DINOv2 encoder</b><span>frozen, 384-d per tile<br>cached once</span></div>
+    <div class="arrow a" style="--d:1.3">→</div>
+    <div class="node a" style="--d:1.4;border-color:rgba(251,191,36,.5)"><div class="ic">⏱</div><b>Temporal head</b><span>GRU · LSTM · CfC<br>last T frames + real Δt</span></div>
+    <div class="arrow a" style="--d:1.6">→</div>
+    <div class="node a" style="--d:1.7"><div class="ic">⊕</div><b>Cross-tile</b><span>transformer<br>45 tiles → 1 score</span></div>
+    <div class="arrow a" style="--d:1.9">→</div>
+    <div class="node a" style="--d:2;border-color:rgba(255,122,48,.7);background:linear-gradient(180deg,rgba(255,122,48,.18),var(--card))"><div class="ic">🔔</div><b>Alarm</b><span>p ≥ θ for k<br>frames in a row</span></div>
+  </div>
   <div class="row" style="margin-top:40px">
-   <div class="card step a" style="--d:.25s"><span class="b">1</span><b>Train</b><p>Encoder and temporal heads, early stop on val average precision.</p></div>
-   <div class="card step a" style="--d:.35s"><span class="b">2</span><b>Tune on val</b><p>Frame threshold, and the alarm: <span class="mono">k</span> frames in a row with p ≥ <span class="mono">θ</span>.</p></div>
-   <div class="card step a" style="--d:.45s"><span class="b">3</span><b>Cap false alarms</b><p>A temporal model may not raise more alarms than the single-frame baseline.</p></div>
-   <div class="card step dark a" style="--d:.55s"><span class="b">4</span><b>Score test once</b><p>45 runs after the freeze; settings recomputed from val predictions only.</p></div>
+    <div class="card a" style="--d:2.4;flex:1;border-left:4px solid var(--manav)"><h3>Weak labels only</h3><p style="font-size:19px;margin-top:6px">FIgLib has one label per frame and no smoke masks. The encoder learns tile scores by multiple-instance learning.</p></div>
+    <div class="card a" style="--d:2.6;flex:1;border-left:4px solid var(--naman)"><h3>Time as evidence</h3><p style="font-size:19px;margin-top:6px">Real smoke grows and persists, while clouds flicker. Missing frames are never filled in.</p></div>
+    <div class="card a" style="--d:2.8;flex:1;border-left:4px solid var(--mansi)"><h3>Evidence layers</h3><p style="font-size:19px;margin-top:6px">A YOLO11s detector and Grad-CAM explain the alarm. They never decide it.</p></div>
   </div>
-  <div class="card a" style="--d:.7s;margin-top:36px;padding:30px 30px">
-   <div class="met">
-    <span class="k">Ranking</span><span>ROC-AUC and average precision: separation without picking a threshold</span>
-    <span class="k">Speed</span><span>Penalized time to detection: a missed fire costs its whole post-ignition horizon</span>
-    <span class="k">Cost</span><span>False alarms per camera-hour, always with the raw event count</span>
-   </div>
-  </div>
- </div>
 </section>
 
-<!-- 3 · LATENCY -->
+<!-- 4 Data -->
 <section class="slide" data-who="ayush">
- <div class="pad">
-  <div class="kicker a">Deployment · latency</div>
-  <h2 class="t a" style="--d:.1s">The pipeline keeps up with one frame a minute, <span class="teal">even on a CPU</span></h2>
-  <div class="card a" style="--d:.25s;position:absolute;left:0;top:150px;width:900px">
-   <div class="lat">
-    <span class="g">GPU · RTX 5080 Laptop · ms per frame (scale 0–60)</span>
-    <span>MobileNetV3 encoder</span><div class="tr grow" style="--d:.4s"><i style="width:16%;background:#94a3b8"></i></div><span class="v">9.6</span>
-    <span>DINOv2 encoder</span><div class="tr grow" style="--d:.5s"><i style="width:84%;background:var(--teal)"></i></div><span class="v">50.6</span>
-    <span><b>DINOv2 + GRU T8 pipeline</b></span><div class="tr grow" style="--d:.6s"><i style="width:86%;background:var(--ember)"></i></div><span class="v">51.4</span>
-    <span class="g" style="margin-top:22px">CPU · Core Ultra 9 275HX · ms per frame (scale 0–1000)</span>
-    <span>MobileNetV3 encoder</span><div class="tr grow" style="--d:.7s"><i style="width:14%;background:#94a3b8"></i></div><span class="v">143.8</span>
-    <span>DINOv2 encoder</span><div class="tr grow" style="--d:.8s"><i style="width:87%;background:var(--teal)"></i></div><span class="v">872.2</span>
-    <span><b>DINOv2 + GRU T8 pipeline</b></span><div class="tr grow" style="--d:.9s"><i style="width:88%;background:var(--ember)"></i></div><span class="v">880.8</span>
-   </div>
-   <p class="note" style="margin-top:18px">One frame = 45 tiles. Mean of 200 timed runs after 50 warm-ups; forward pass only (no decode or tiling).</p>
+  <div class="kicker a">Data · exploratory analysis</div>
+  <h2 class="a" style="--d:.15">524 real fires from HPWREN, <span class="em">split by fire</span>, never by frame.</h2>
+  <div class="row" style="margin-top:36px">
+    <div style="width:700px" class="col">
+      <div class="row" style="gap:18px">
+        <div class="card stat a" style="--d:.4;flex:1"><b data-n="524">524</b><span>fire sequences</span></div>
+        <div class="card stat a" style="--d:.55;flex:1"><b data-n="41447">41,447</b><span>frames, ~80 per fire</span></div>
+        <div class="card stat a" style="--d:.7;flex:1"><b data-n="45">45</b><span>tiles per frame</span></div>
+      </div>
+      <div class="card a" style="--d:.9;padding:20px 26px">
+        <div class="lbl" style="margin-bottom:8px">Fires per split · seeded hash, all cameras of a fire together</div>
+        <div id="splitbars"></div>
+      </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="shot a z" style="--d:.6"><img src="img/fire_plus10.jpg" alt="Processed frame with the 45-tile grid"><div class="tiles" data-hot="12,13" data-d="1.2"></div></div>
+      <div class="row" style="gap:16px">
+        <div class="card a" style="--d:2.4;flex:1;padding:18px 20px"><h3 style="font-size:22px"><span class="em">≈ 50 %</span> positive</h3><p style="font-size:17px;margin-top:6px">Always saying "smoke" already scores F1 0.67, so we report ranking metrics too.</p></div>
+        <div class="card a" style="--d:2.6;flex:1;padding:18px 20px"><h3 style="font-size:22px"><span class="em">98</span> fires with gaps</h3><p style="font-size:17px;margin-top:6px">Never interpolated. Temporal models get the real time gap Δt.</p></div>
+      </div>
+    </div>
   </div>
-  <div style="position:absolute;right:0;top:150px;width:500px;display:flex;flex-direction:column;gap:20px">
-   <div class="card stat a" style="--d:.5s"><div class="n ember">51 ms</div><div class="l">full pipeline per frame on the GPU</div></div>
-   <div class="card stat a" style="--d:.65s"><div class="n teal">0.88 s</div><div class="l">full pipeline per frame on the CPU</div></div>
-   <div class="card stat a" style="--d:.8s"><div class="n">60 s</div><div class="l">between frames from an HPWREN camera. The encoder is nearly all of the cost; the temporal head adds under 1 ms on the GPU.</div></div>
-  </div>
- </div>
 </section>
 
-<!-- 4 · DEMO -->
+<!-- 5 Evaluation -->
 <section class="slide" data-who="ayush">
- <div class="pad">
-  <div class="kicker a">Live demo · replay app</div>
-  <h2 class="t a" style="--d:.1s">Replaying a real test fire, frame by frame</h2>
-  <div class="shot a" style="--d:.25s"><img src="img/demo_replay.jpg" alt="Replay app on test fire 20190930_FIRE_om-s-mobo-c: two tiles over the plume score 1.00, a detector box covers the smoke, and the timeline shows the alarm just after ignition"></div>
-  <div style="position:absolute;right:0;top:132px;width:590px">
-   <div class="live a" style="--d:.3s">LIVE · python -m smokesentry.app.server</div>
-   <div class="card a" style="--d:.4s;margin-top:14px;padding:6px 24px">
-    <div class="watch"><span class="i">1</span><div><b>Timeline</b><span>GRU T8 alarm 176 s after the first visible plume, at the val-tuned θ and k</span></div></div>
-    <div class="watch"><span class="i">2</span><div><b>Tile grid</b><span>Encoder tile scores light up the two tiles with the plume, with no masks in training</span></div></div>
-    <div class="watch"><span class="i">3</span><div><b>Boxes</b><span>The D-Fire detector boxes the same smoke</span></div></div>
-   </div>
-   <div class="card a" style="--d:.55s;margin-top:18px">
-    <span class="chip">Demo fires · test split · picked before any model output</span>
-    <p style="font-size:17px;line-height:1.6;margin-top:12px;color:#334155">om-s, 30 Sep 2019: developing plume<br>Holyflareup, 2018: low cloud before ignition<br>Riverfire, 2019: 120 s gap at ignition</p>
-   </div>
+  <div class="kicker a">Evaluation protocol</div>
+  <h2 class="a" style="--d:.15">Tune on validation, <span class="em">score test once</span>.</h2>
+  <div class="row" style="margin-top:34px">
+    <div class="col" style="width:760px">
+      <div class="row a" style="--d:.4;gap:0;align-items:center">
+        <div class="card" style="flex:1;text-align:center;padding:16px"><b style="font:700 30px 'Space Grotesk'">64</b><div class="note">val fires<br>threshold, θ, k, early stop</div></div>
+        <div class="arrow">→</div>
+        <div class="card" style="flex:1;text-align:center;padding:16px"><b style="font:700 30px 'Space Grotesk'">🔒</b><div class="note">code freeze<br>settings frozen</div></div>
+        <div class="arrow">→</div>
+        <div class="card" style="flex:1;text-align:center;padding:16px;border-color:rgba(255,122,48,.6)"><b style="font:700 30px 'Space Grotesk'">57</b><div class="note">test fires<br>scored once per model</div></div>
+      </div>
+      <div class="card a" style="--d:.8;padding:18px 24px">
+        <div class="lbl" style="margin-bottom:6px">Alarm rule: p ≥ θ for k frames in a row</div>
+        <svg viewBox="0 0 700 170" style="width:100%">
+          <line x1="20" y1="70" x2="690" y2="70" stroke="#ffb547" stroke-dasharray="6 6" stroke-width="2"/>
+          <text x="24" y="60" fill="#ffb547" font-size="16" font-family="Space Grotesk">θ</text>
+          <line x1="380" y1="10" x2="380" y2="160" stroke="#64748b" stroke-width="2"/>
+          <text x="388" y="158" fill="#94a3b8" font-size="14" font-family="Inter">ignition</text>
+          <polyline class="draw" style="--len:900;--d:1.1" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linejoin="round" points="20,130 60,124 100,132 140,118 180,126 220,60 250,120 290,128 330,122 370,126 400,110 430,64 460,50 490,40 530,36 570,34 610,38 650,32 690,36"/>
+          <circle cx="490" cy="40" r="11" fill="#ff7a30" class="a" style="--d:2.4"/>
+          <text x="505" y="26" fill="#ff7a30" font-size="16" font-family="Space Grotesk" font-weight="700" class="a" style="--d:2.5">ALARM</text>
+          <text x="170" y="44" fill="#fb7185" font-size="14" font-family="Inter" class="a" style="--d:2.2">one-frame spike: ignored</text>
+        </svg>
+      </div>
+      <div class="card a" style="--d:1.2;padding:16px 22px;border-left:4px solid var(--ember)"><p style="font-size:18px">A temporal model may not win by raising more alarms: its false-alarm rate is <b class="w">capped at the single-frame baseline's</b>.</p></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="lbl a" style="--d:1.5">15 kinds of metrics, reported for every run</div>
+      <div class="a" style="--d:1.6;display:flex;flex-wrap:wrap;gap:9px">
+        <span class="chip">ROC-AUC</span><span class="chip">Average precision</span><span class="chip">Precision · Recall · F1</span><span class="chip">F1 @ 0.5 vs always-smoke</span><span class="chip">Time to detection</span><span class="chip">Penalized TTD</span><span class="chip">Detected ≤ 2 / 5 min</span><span class="chip">False alarms / camera-hour</span><span class="chip">Lead-in alarm share</span><span class="chip">Cloud-stratified FP rate</span><span class="chip">mAP@50 · mAP@50-95</span><span class="chip">Pointing game</span><span class="chip">Bootstrap CI over fires</span><span class="chip">Seed spread</span><span class="chip">Latency, 3 machines</span>
+      </div>
+<pre class="code a" style="--d:2" data-file="smokesentry/temporal/alarm.py"><code>def alarm_mask(p, theta, k):
+    """True at t if p[t-k+1..t] are all >= theta."""
+    hit = (np.asarray(p) >= theta).astype(int)
+    run = np.zeros_like(hit)
+    for t in range(len(hit)):
+        run[t] = run[t-1] + 1 if hit[t] and t > 0 else hit[t]
+    return run >= k</code></pre>
+    </div>
   </div>
- </div>
 </section>
 
-<div id="hud"><div class="who"><span class="dot" id="hdot"></span><span id="hname"></span></div><span id="hnum"></span></div>
+<!-- 6 Demo -->
+<section class="slide" data-who="ayush">
+  <div class="kicker a">Live demo</div>
+  <h2 class="a" style="--d:.15">Replay a real held-out fire, <span class="em">frame by frame</span>.</h2>
+  <div class="row" style="margin-top:34px">
+    <div class="a z" style="--d:.4;width:900px;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.6);align-self:flex-start">
+      <div style="height:34px;background:#1b2436;display:flex;align-items:center;gap:8px;padding:0 14px"><i style="width:11px;height:11px;border-radius:50%;background:#fb7185"></i><i style="width:11px;height:11px;border-radius:50%;background:#fbbf24"></i><i style="width:11px;height:11px;border-radius:50%;background:#4ade80"></i><span class="mono" style="margin-left:14px;font-size:13px;color:#94a3b8">127.0.0.1:8000 · SmokeSentry replay</span></div>
+      <div style="height:560px;overflow:hidden"><img src="img/demo_replay.jpg" alt="Replay dashboard" style="display:block;width:100%"></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="a r" style="--d:.7"><span class="tag" style="background:rgba(251,113,133,.16);color:#fb7185"><span class="pulse">●</span> Live · switching to the app</span></div>
+      <div class="card a r" style="--d:.9;padding:18px 22px"><h3>What you'll see</h3><p style="font-size:18px;margin-top:6px">Camera frame → 45 tile scores → probability timeline → alarm, with detector boxes and Grad-CAM as evidence.</p></div>
+      <div class="card stat a r" style="--d:1.1;padding:18px 22px"><b class="em">+176 s</b><span>GRU T=8 alarm after the first visible plume, at the validation-chosen θ and k</span></div>
+      <div class="card a r" style="--d:1.3;padding:18px 22px"><p style="font-size:17px">Reads saved prediction files and runs no model, so it needs no GPU. Demo fires were picked by eye <b class="w">before</b> looking at any model output.</p></div>
+      <div class="a r note" style="--d:1.5">Backup video: <a href="https://youtu.be/-1KdbJYoFGY" target="_blank" rel="noopener">youtu.be/-1KdbJYoFGY</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ NAMAN ============================ -->
+
+<!-- 7 Temporal models -->
+<section class="slide" data-who="naman">
+  <div class="kicker a">Temporal models</div>
+  <h2 class="a" style="--d:.15">Same frozen features, <span class="em">four ways to read time</span>.</h2>
+  <div class="row" style="margin-top:40px">
+    <div class="card a" style="--d:.4;width:640px">
+      <div class="lbl" style="margin-bottom:14px">Experiment grid · 3 seeds each</div>
+      <div id="grid" style="display:grid;grid-template-columns:170px repeat(4,1fr);gap:10px"></div>
+      <p class="a" style="--d:2.4;font-size:18px;margin-top:20px">Plus ablations: no Δt, no time-span, max and mean aggregators. <b class="w">42 runs in about an hour</b> on cached features.</p>
+    </div>
+    <div class="col" style="flex:1">
+<pre class="code a" style="--d:.9;font-size:14.5px" data-file="smokesentry/temporal/models.py · TileTemporal.forward"><code>z = z.permute(0, 2, 1, 3).reshape(B * N, T, D)  # one sequence per tile
+dtt = dt.repeat_interleave(N, dim=0)           # real minutes between frames
+if self.use_dt:
+    z = torch.cat([z, dtt.unsqueeze(-1)], dim=-1)
+z = self.proj(z)
+if self.kind == "cfc":                          # liquid network
+    h, _ = self.rnn(z, timespans=ts)
+else:                                           # GRU / LSTM
+    out, _ = self.rnn(z); h = out[:, -1]</code></pre>
+      <div class="row" style="gap:16px">
+        <div class="card a" style="--d:1.4;flex:1;padding:18px 20px"><h3 style="font-size:21px">CfC = liquid network</h3><p style="font-size:17px;margin-top:6px">A continuous-time network built for irregular gaps. Our main hypothesis.</p></div>
+        <div class="card a" style="--d:1.6;flex:1;padding:18px 20px"><h3 style="font-size:21px">Cross-tile transformer</h3><p style="font-size:17px;margin-top:6px">Combines the 45 tile states into one frame probability.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 Main results -->
+<section class="slide" data-who="naman">
+  <div class="kicker a">Results · held-out test, 57 fires</div>
+  <h2 class="a" style="--d:.15">Eight frames help: <span class="em">+0.033 AP</span> and half the false alarms.</h2>
+  <div class="row" style="margin-top:34px">
+    <div class="card a" style="--d:.4;width:900px;padding:22px 26px 16px">
+      <div class="lbl">Test average precision · healthy-seed means · axis starts at 0.60</div>
+      <div id="apbars" style="position:relative;height:440px;margin-top:10px"></div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card stat a r" style="--d:1.6"><b class="em" data-n="0.033" data-dec="3" data-pre="+">+0.033</b><span>test AP, GRU T=8 vs single frame<br><span class="note">95 % CI over fires: +0.004 to +0.059</span></span></div>
+      <div class="card stat a r" style="--d:1.9"><b><span class="bad">4.86</span> → <span class="good">2.04</span></b><span>false-alarm events per camera-hour<br><span class="note">single frame → GRU T=8 (± 0.61 over seeds)</span></span></div>
+      <div class="card a r" style="--d:2.2;padding:16px 20px"><p style="font-size:17px">The intervals for T=4 and the T=1 head include zero, so the gain comes from the window, not from retraining.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 Every seed -->
+<section class="slide" data-who="naman">
+  <div class="kicker a">Every seed, shown</div>
+  <h2 class="a" style="--d:.15">The liquid network <span class="em">didn't deliver</span>: unstable, never better.</h2>
+  <div class="row" style="margin-top:34px;align-items:flex-start">
+    <div class="paper a z" style="--d:.4;width:960px"><img src="img/fig_seed_scatter.png" alt="Test AP of every run by configuration; collapsed seeds in red"></div>
+    <div class="col" style="flex:1">
+      <div class="card stat a r" style="--d:1"><b class="bad">8 of 12</b><span>CfC runs collapsed to a constant output</span></div>
+      <div class="card stat a r" style="--d:1.3"><b class="good">0 of 18</b><span>GRU and LSTM runs in the main grid collapsed</span></div>
+      <div class="card a r" style="--d:1.6;padding:16px 20px"><p style="font-size:17px">Seed SD of test AP is 0.004–0.019, so differences under ~0.02 are noise. We report healthy and collapsed seeds apart.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 Alarms -->
+<section class="slide" data-who="naman">
+  <div class="kicker a">Alarm operating points</div>
+  <h2 class="a" style="--d:.15">Earlier alarms <span class="em">at a comparable false-alarm budget</span>.</h2>
+  <div class="row" style="margin-top:34px;align-items:flex-start">
+    <div class="paper a z" style="--d:.4;width:600px"><img src="img/fig_tradeoff.png" alt="Test penalized time to detection vs false alarms per camera-hour"></div>
+    <div class="col" style="flex:1">
+      <div class="row" style="gap:18px">
+        <div class="card stat a" style="--d:.9;flex:1"><b><span class="bad">6.7</span> → <span class="good">3.5</span></b><span>minutes, penalized time to detection</span></div>
+        <div class="card stat a" style="--d:1.1;flex:1"><b><span class="bad">4.38</span> → <span class="good">2.90</span></b><span>false alarms per camera-hour</span></div>
+      </div>
+      <p class="note a" style="--d:1.2">Test split. Single-frame DINOv2 → GRU T=8 with max aggregator, both at their validation-chosen points.</p>
+      <div class="card a" style="--d:1.5;padding:18px 22px;border-left:4px solid var(--bad)"><h3 style="font-size:22px">A trap we found</h3><p style="font-size:18px;margin-top:6px">A model with constant output alarms on every frame. That counts as one event per fire, so it meets any budget with TTD = 0. We flag collapse and always show AUC and AP next to alarm numbers.</p></div>
+      <div class="card a" style="--d:1.8;padding:16px 22px"><p style="font-size:17px">Cautions: the seed SD of penalized TTD is about 2 minutes, and every model raises more false alarms on test than on validation.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MANSI ============================ -->
+
+<!-- 11 Detector -->
+<section class="slide" data-who="mansi">
+  <div class="kicker a">Detector · YOLO11s</div>
+  <h2 class="a" style="--d:.15">A detector trained on D-Fire <span class="em">doesn't transfer</span> to distant plumes.</h2>
+  <div class="row" style="margin-top:44px">
+    <div class="card a" style="--d:.4;width:760px;padding:28px 30px">
+      <div class="lbl" style="margin-bottom:22px">Smoke mAP@50</div>
+      <div style="display:grid;grid-template-columns:240px 1fr 80px;gap:18px 16px;align-items:center;font-size:19px">
+        <span>D-Fire test split</span><div style="height:34px;background:rgba(255,255,255,.05);border-radius:8px"><div class="bar" style="--d:.8;width:85.1%;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--mansi),#f9a8d4)"></div></div><b style="font:700 24px 'Space Grotesk'">0.851</b>
+        <span>FIgLib check, 609 frames</span><div style="height:34px;background:rgba(255,255,255,.05);border-radius:8px"><div class="bar" style="--d:1.2;width:26%;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--bad),#fda4af)"></div></div><b style="font:700 24px 'Space Grotesk'">0.260</b>
+      </div>
+      <div class="row a" style="--d:1.8;margin-top:30px;gap:16px">
+        <div class="card" style="flex:1;padding:16px 18px"><h3 style="font-size:20px">D-Fire</h3><p style="font-size:17px;margin-top:4px">close, large smoke</p></div>
+        <div class="card" style="flex:1;padding:16px 18px"><h3 style="font-size:20px">HPWREN</h3><p style="font-size:17px;margin-top:4px">a few faint pixels on a far ridge</p></div>
+      </div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card stat a r" style="--d:1"><b>0.761 <span style="font-size:26px;color:var(--muted)">/</span> 0.690</b><span>frame AP on val / test, below the DINOv2 encoder</span></div>
+      <div class="card stat a r" style="--d:1.3"><b data-n="50.9" data-dec="1" data-suf="%">50.9%</b><span>of test fires detected within 5 minutes</span></div>
+      <div class="card a r" style="--d:1.6;padding:16px 22px;border-left:4px solid var(--mansi)"><p style="font-size:18px">So in the app, boxes are an <b class="w">evidence layer</b>. They never decide the alarm.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 Grad-CAM -->
+<section class="slide" data-who="mansi">
+  <div class="kicker a">Explainability · Grad-CAM</div>
+  <h2 class="a" style="--d:.15">Without a single smoke mask, the model <span class="em">looks at the smoke</span>.</h2>
+  <div class="paper a z" style="--d:.4;margin-top:28px;padding:10px"><img src="img/s9_fig1.jpg" alt="Grad-CAM on the main demo fire at +3 and +10 minutes"></div>
+  <div class="row" style="margin-top:20px">
+    <div class="card a" style="--d:1;flex:1.25;padding:18px 24px">
+      <div class="lbl" style="margin-bottom:12px">Pointing game · 309 boxed check frames · is the heatmap peak inside the box?</div>
+      <div style="display:grid;grid-template-columns:140px 1fr 150px;gap:10px 14px;align-items:center;font-size:18px">
+        <span>Grad-CAM</span><div style="height:22px"><div class="bar" style="--d:1.3;width:48.2%;height:100%;border-radius:6px;background:var(--mansi)"></div></div><b>48.2 % · 59×</b>
+        <span>Grad-CAM++</span><div style="height:22px"><div class="bar" style="--d:1.5;width:23.3%;height:100%;border-radius:6px;background:#f9a8d4"></div></div><b>23.3 % · 29×</b>
+        <span>Random point</span><div style="height:22px"><div class="bar" style="--d:1.7;width:.81%;min-width:4px;height:100%;border-radius:6px;background:#64748b"></div></div><b>0.8 %</b>
+      </div>
+    </div>
+<pre class="code a" style="--d:1.4;flex:1;font-size:14.5px" data-file="smokesentry/explain/pointing.py"><code>def pointing_hit(heat, boxes):
+    """True if the heatmap peak lies inside any box."""
+    y, x = heatmap_peak(heat)
+    return any(x1 &lt;= x &lt;= x2 and y1 &lt;= y &lt;= y2
+               for x1, y1, x2, y2, *_ in boxes)</code></pre>
+  </div>
+</section>
+
+<!-- 13 Failures -->
+<section class="slide" data-who="mansi">
+  <div class="kicker a">When it fails</div>
+  <h2 class="a" style="--d:.15">Heatmaps also show <span class="em">why it gets fooled</span>.</h2>
+  <div class="row" style="margin-top:40px">
+    <div class="col a z" style="--d:.4;flex:1">
+      <div class="paper" style="padding:10px"><img src="img/s9_fig2.jpg" alt="False alarm on a cloud bank before ignition"></div>
+      <div><span class="tag" style="background:rgba(251,113,133,.16);color:#fb7185">False alarm</span><p style="margin-top:10px;font-size:20px">Cloudy fire, <b class="w">4 minutes before ignition</b>: score 0.92, attention on the cloud bank.</p></div>
+    </div>
+    <div class="col a z" style="--d:.9;flex:1">
+      <div class="paper" style="padding:10px"><img src="img/s9_fig3.jpg" alt="Miss on a check fire with a very small smoke box"></div>
+      <div><span class="tag">Miss</span><p style="margin-top:10px;font-size:20px">The smoke box covers <b class="w">about 0.1 % of the frame</b>. The heatmap peak lands on bright haze.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 14 Clouds -->
+<section class="slide" data-who="mansi">
+  <div class="kicker a">Cloud false alarms</div>
+  <h2 class="a" style="--d:.15">Clouds raise false positives <span class="em">up to 1.8×</span>. Time narrows the gap but doesn't close it.</h2>
+  <div class="row" style="margin-top:30px;align-items:flex-start">
+    <div class="paper a z" style="--d:.4;width:600px"><img src="img/fig_cloud.png" alt="False-positive rate on pre-ignition frames, cloudy vs clear fires"></div>
+    <div class="col" style="flex:1">
+      <div class="row" style="gap:18px">
+        <div class="card stat a" style="--d:.9;flex:1"><b>47 <span style="font-size:26px;color:var(--muted)">/ 121</span></b><span>val + test fires tagged cloudy</span></div>
+        <div class="card stat a" style="--d:1.1;flex:1"><b>κ = 0.667</b><span>agreement with an independent human tagger (17 of 20)</span></div>
+      </div>
+      <div class="card a" style="--d:1.4;padding:16px 22px">
+        <table class="t">
+          <tr><th>Pre-ignition FP rate, test</th><th>Cloudy</th><th>Clear</th></tr>
+          <tr><td>DINOv2 single frame</td><td class="bad">0.437</td><td>0.244</td></tr>
+          <tr><td>GRU T=8, max aggr.</td><td class="bad">0.353</td><td>0.232</td></tr>
+          <tr><td>LSTM T=8</td><td class="bad">0.255</td><td>0.179</td></tr>
+          <tr><td>YOLO11s detector</td><td>0.235</td><td>0.264</td></tr>
+        </table>
+      </div>
+      <p class="note a" style="--d:1.7">Tags were made with Claude's help and checked by a second human tagger, so we call these results indicative. Compare within a model, not across.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ MANAV ============================ -->
+
+<!-- 15 Encoders -->
+<section class="slide" data-who="manav">
+  <div class="kicker a">Encoders · weak supervision</div>
+  <h2 class="a" style="--d:.15">Same weak labels, two encoders: <span class="em">one collapsed, one learned</span>.</h2>
+  <div class="row" style="margin-top:30px;align-items:flex-start">
+    <div class="paper a z" style="--d:.4;width:600px"><img src="img/fig_p_vs_minutes.png" alt="Mean smoke probability by minute relative to ignition"></div>
+    <div class="col" style="flex:1">
+      <div class="row" style="gap:18px">
+        <div class="card stat a" style="--d:.9;flex:1;border-top:4px solid var(--bad)"><b class="bad">0.543</b><span>MobileNetV3 val AP<br><span class="note">AUC 0.557, near chance</span></span></div>
+        <div class="card stat a" style="--d:1.1;flex:1;border-top:4px solid var(--good)"><b class="good">0.876</b><span>frozen DINOv2 val AP<br><span class="note">AUC 0.839 · test AP 0.762</span></span></div>
+      </div>
+<pre class="code a" style="--d:1.4;font-size:14.5px" data-file="smokesentry/encoder/train.py"><code>def mil_pool(logits, r=None):
+    """Tile logits [B, 45] -> frame logit [B]."""
+    if r is None:
+        return logits.amax(dim=1)       # frame = its most smoky tile
+    n = logits.shape[1]
+    return (torch.logsumexp(r * logits, dim=1) - math.log(n)) / r</code></pre>
+      <p class="a" style="--d:1.8;font-size:18px">The tile labels held <b class="w">zero positive tiles</b>, so only the frame-level MIL path could learn smoke. <span class="note">One seed each: a proxy, not the full 3 × 3 study.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- 16 Speed + reproducibility -->
+<section class="slide" data-who="manav">
+  <div class="kicker a">Speed · reproducibility · saved models</div>
+  <h2 class="a" style="--d:.15">Real time even on a laptop CPU, and <span class="em">every number checked twice</span>.</h2>
+  <div class="row" style="margin-top:36px">
+    <div class="card a" style="--d:.4;width:780px;padding:24px 28px">
+      <div class="lbl" style="margin-bottom:18px">Full pipeline per frame · 45 tiles · forward pass</div>
+      <div style="display:grid;grid-template-columns:250px 1fr 90px;gap:16px 14px;align-items:center;font-size:18px">
+        <span>RTX 5080 laptop GPU</span><div style="height:26px"><div class="bar" style="--d:.8;width:4%;min-width:8px;height:100%;border-radius:6px;background:var(--good)"></div></div><b>51 ms</b>
+        <span>Intel Core Ultra 9 CPU</span><div style="height:26px"><div class="bar" style="--d:1;width:69.5%;height:100%;border-radius:6px;background:var(--manav)"></div></div><b>0.88 s</b>
+        <span>Apple Silicon, 4 threads</span><div style="height:26px"><div class="bar" style="--d:1.2;width:100%;height:100%;border-radius:6px;background:#93c5fd"></div></div><b>1.27 s</b>
+      </div>
+      <div class="a" style="--d:1.6;margin-top:24px;padding:16px 18px;border-radius:14px;background:rgba(74,222,128,.08);border:1px solid rgba(74,222,128,.35);font-size:18px">Budget: a new frame every <b class="good">60 s</b>, so even the slowest machine has about 47× headroom.</div>
+    </div>
+    <div class="col" style="flex:1">
+      <div class="card a r" style="--d:1;padding:16px 20px"><p style="font-size:18px">✅ All <b class="w">120 metrics files</b> recomputed from predictions, with no difference</p></div>
+      <div class="card a r" style="--d:1.2;padding:16px 20px"><p style="font-size:18px">✅ DINOv2 val AP matched <b class="w">to the last digit</b> on a second machine</p></div>
+      <div class="card a r" style="--d:1.4;padding:16px 20px"><p style="font-size:18px">✅ Fresh clone: <b class="w">313 tests</b> and the end-to-end smoke test pass</p></div>
+      <div class="card a r" style="--d:1.6;padding:16px 20px"><p style="font-size:18px">💾 Checkpoints saved and reloaded (DINOv2 run 88.7 MB, MobileNetV3 13.1 MB) on the team Drive. The demo loads only saved files.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 17 Lessons -->
+<section class="slide" data-who="manav">
+  <div class="kicker a">Lessons learned</div>
+  <h2 class="a" style="--d:.15">What we'd tell the next team.</h2>
+  <div class="big" style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px">
+    <div class="card a" style="--d:.4"><div class="tag">01</div><h3 style="margin-top:12px">Never trust F1 on a balanced split</h3><p style="font-size:18px;margin-top:8px">Our collapsed model scored F1 0.67. AUC, AP and the trivial baseline exposed it.</p></div>
+    <div class="card a" style="--d:.6"><div class="tag">02</div><h3 style="margin-top:12px">Show every seed</h3><p style="font-size:18px;margin-top:8px">Report collapsed runs apart. A mean over healthy and dead seeds describes neither.</p></div>
+    <div class="card a" style="--d:.8"><div class="tag">03</div><h3 style="margin-top:12px">Validation picks, test judges</h3><p style="font-size:18px;margin-top:8px">Score test once, and verify from stored predictions that it used the validation point.</p></div>
+    <div class="card a" style="--d:1"><div class="tag">04</div><h3 style="margin-top:12px">Cache frozen features</h3><p style="font-size:18px;margin-top:8px">42 temporal runs in an hour, against 23.7 GPU-hours for one encoder retrain.</p></div>
+    <div class="card a" style="--d:1.2"><div class="tag">05</div><h3 style="margin-top:12px">Contracts + one status file</h3><p style="font-size:18px;margin-top:8px">File validators and a shared CONTEXT.md let four people work in parallel without conflicts.</p></div>
+    <div class="card a" style="--d:1.4;border-color:rgba(251,113,133,.4)"><div class="tag" style="background:rgba(251,113,133,.16);color:#fb7185">Hard parts</div><p style="font-size:17px;margin-top:12px;line-height:1.55">No pixel labels · model collapse · gameable alarm metrics · crawling HPWREN · one GPU machine, and a restart that killed a run · a checkpoint loader bug</p></div>
+  </div>
+</section>
+
+<!-- 18 Teamwork -->
+<section class="slide" data-who="manav">
+  <div class="kicker a">Teamwork · process</div>
+  <h2 class="a" style="--d:.15">Four owners, one repo, <span class="em">reviewed pull requests</span>.</h2>
+  <div class="row" style="margin-top:36px;gap:20px">
+    <div class="card stat a" style="--d:.3;flex:1"><b data-n="144">144</b><span>commits on main</span></div>
+    <div class="card stat a" style="--d:.45;flex:1"><b data-n="40">40</b><span>merged pull requests (of 49)</span></div>
+    <div class="card stat a" style="--d:.6;flex:1"><b data-n="313">313</b><span>automated tests, CI on every PR</span></div>
+    <div class="card stat a" style="--d:.75;flex:1"><b data-n="137">137</b><span>status-log entries in CONTEXT.md</span></div>
+  </div>
+  <div class="row team" style="margin-top:24px;gap:20px">
+    <div class="card a" style="--d:1;flex:1"><h3>Sprints</h3><p style="font-size:18px;margin-top:8px">A sprint plan with task IDs (A-, M-, N-, S-), due dates and "done when" gates. Each task maps to a PR and a status-log entry.</p></div>
+    <div class="card a" style="--d:1.2;flex:1"><h3>Ownership</h3><p style="font-size:18px;margin-top:8px">CODEOWNERS per module, typed file contracts between stages, and a teammate review before every merge.</p></div>
+    <div class="card a" style="--d:1.4;flex:1"><h3>AI pair programming</h3><p style="font-size:18px;margin-top:8px">Claude Code and Cursor as the pair (105 co-authored commits), with a human reviewer and the tests as the check.</p></div>
+  </div>
+  <div class="pipe" style="margin-top:24px">
+    <div class="node a" style="--d:1.8;padding:16px 10px"><b style="margin:0;font-size:19px">Task ID</b><span>sprint plan</span></div><div class="arrow a" style="--d:1.9">→</div>
+    <div class="node a" style="--d:2;padding:16px 10px"><b style="margin:0;font-size:19px">Branch</b><span>one per task</span></div><div class="arrow a" style="--d:2.1">→</div>
+    <div class="node a" style="--d:2.2;padding:16px 10px"><b style="margin:0;font-size:19px">PR + status row</b><span>CONTEXT.md entry</span></div><div class="arrow a" style="--d:2.3">→</div>
+    <div class="node a" style="--d:2.4;padding:16px 10px"><b style="margin:0;font-size:19px">CI</b><span>ruff · pytest</span></div><div class="arrow a" style="--d:2.5">→</div>
+    <div class="node a" style="--d:2.6;padding:16px 10px"><b style="margin:0;font-size:19px">Teammate review</b><span>CODEOWNERS</span></div><div class="arrow a" style="--d:2.7">→</div>
+    <div class="node a" style="--d:2.8;padding:16px 10px;border-color:rgba(74,222,128,.5)"><b style="margin:0;font-size:19px" class="good">Merge</b><span>sha logged</span></div>
+  </div>
+</section>
+
+<!-- 19 Conclusion -->
+<section class="slide" data-who="manav">
+  <div class="kicker a">Conclusion</div>
+  <h2 class="a" style="--d:.15">Time helps, <span class="em">modestly</span>. Honest evaluation mattered more than the model.</h2>
+  <div class="row big2" style="margin-top:50px">
+    <div class="card a" style="--d:.5;flex:1;border-top:4px solid var(--good)"><h3 class="good">What we found</h3>
+      <p style="font-size:20px;margin-top:14px">✓ 8-frame GRU: +0.033 test AP, and about 3 minutes earlier alarms at a comparable false-alarm budget</p>
+      <p style="font-size:20px;margin-top:10px">✓ Frozen DINOv2 learns tile-level smoke from frame labels alone</p>
+      <p style="font-size:20px;margin-top:10px">✓ Liquid CfC was unstable and never better: a useful negative result</p></div>
+    <div class="card a" style="--d:.9;flex:1;border-top:4px solid var(--bad)"><h3 class="bad">What we don't claim</h3>
+      <p style="font-size:20px;margin-top:14px">✗ Three seeds and 57 test fires: small gains, wide intervals</p>
+      <p style="font-size:20px;margin-top:10px">✗ No direct comparison with SmokeyNet's F1 (different split)</p>
+      <p style="font-size:20px;margin-top:10px">✗ A research prototype on archived fires, not a deployed system</p></div>
+  </div>
+</section>
+
+<!-- 20 CRediT -->
+<section class="slide" data-who="manav">
+  <div class="kicker a">CRediT author statement</div>
+  <h2 class="a" style="--d:.15">Who did what.</h2>
+  <div class="credit" style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px">
+    <div class="card a" style="--d:.4;border-left:5px solid var(--ayush)"><h3 style="color:var(--ayush)">Ayush Gawai</h3><p style="font-size:18px;margin-top:8px">Data curation · Software (data pipeline, evaluation harness, replay app) · Investigation (real-data training runs, test scoring, latency) · Resources (compute) · Visualization · Writing: original draft</p></div>
+    <div class="card a" style="--d:.6;border-left:5px solid var(--naman)"><h3 style="color:var(--naman)">Naman Chheda</h3><p style="font-size:18px;margin-top:8px">Conceptualization · Methodology · Software (temporal models, alarm rule, sweep and analysis tools) · Formal analysis · Project administration · Writing: original draft, review and editing</p></div>
+    <div class="card a" style="--d:.8;border-left:5px solid var(--mansi)"><h3 style="color:var(--mansi)">Mansi Verma</h3><p style="font-size:18px;margin-top:8px">Software (detector, Grad-CAM, tagging tools) · Investigation (explanations, cloud tags) · Data curation (cloud tags) · Validation (references) · Writing: original draft</p></div>
+    <div class="card a" style="--d:1;border-left:5px solid var(--manav)"><h3 style="color:var(--manav)">Manav Patel</h3><p style="font-size:18px;margin-top:8px">Software (encoders and DINOv2 support, sweep launcher, latency harness) · Validation (reproducibility checks) · Investigation (collapse analysis, encoder comparison) · Writing: original draft</p></div>
+  </div>
+</section>
+
+<!-- 21 Thanks -->
+<section class="slide" data-who="manav" style="padding:0">
+  <div style="position:absolute;inset:0;overflow:hidden"><img class="kb" src="img/fire_plus10.jpg" alt="" style="width:100%;height:100%;object-fit:cover;filter:saturate(.85)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,20,.55),rgba(7,11,20,.95) 70%)"></div>
+  <div style="position:absolute;left:0;right:0;top:170px;text-align:center">
+    <img class="a" src="img/logo.png" alt="" style="height:92px;--d:.2">
+    <h1 class="a" style="--d:.4;margin-top:20px;font-size:96px">Thank you. <span class="em">Questions?</span></h1>
+    <p class="a" style="--d:.7;font-size:26px;margin-top:18px;color:#e6edff">See the smoke before it becomes the fire.</p>
+    <div class="a" style="--d:1;display:flex;justify-content:center;gap:14px;margin-top:46px;flex-wrap:wrap">
+      <span class="chip mono" style="font-size:16px">github.com/NAMAN-CHHEDA/smokesentry</span>
+      <span class="chip mono" style="font-size:16px">youtu.be/-1KdbJYoFGY</span>
+      <span class="chip mono" style="font-size:16px">github.com/ayushgawai/smokesentry-talk</span>
+    </div>
+  </div>
+</section>
+
+<!-- 22 Appendix A rubric -->
+<section class="slide" data-who="manav" style="padding:44px 70px 64px">
+  <div class="kicker">Appendix A · how the rubric criteria were met, in rubric order</div>
+  <table class="t" style="margin-top:14px;font-size:14.5px">
+    <tr><th style="width:180px">Criterion</th><th>How we met it</th><th style="width:440px">Evidence</th></tr>
+    <tr><td>Code walkthrough</td><td>Real code on slides 5, 7, 12 and 15 (alarm rule, temporal head, pointing game, MIL pooling). Repo map in the README.</td><td class="mono" style="font-size:12.5px">github.com/NAMAN-CHHEDA/smokesentry</td></tr>
+    <tr><td>Presentation skills</td><td>Four speakers in a fixed order, no back and forth. Per-slide and per-speaker timers in the presenter view.</td><td class="mono" style="font-size:12.5px">raw.githack.com/ayushgawai/smokesentry-talk/main/presenter.html</td></tr>
+    <tr><td>Discussion / Q&amp;A</td><td>Prepared answers for every slide, owned by that slide's speaker.</td><td class="mono" style="font-size:12.5px">raw.githack.com/ayushgawai/smokesentry-talk/main/guide.html</td></tr>
+    <tr><td>Demo</td><td>Live replay of a held-out test fire (slide 6), with a backup video.</td><td class="mono" style="font-size:12.5px">youtu.be/-1KdbJYoFGY · smokesentry/app/</td></tr>
+    <tr><td>Visualization</td><td>Split chart, tile grid, probability vs minutes, seed scatter, trade-off curve, Grad-CAM heatmaps, cloud chart.</td><td>slides 4, 9, 10, 12–15 · report figures</td></tr>
+    <tr><td>Version control</td><td>Git and GitHub: 144 commits, 49 PRs (40 merged), CI, CODEOWNERS, reviews.</td><td class="mono" style="font-size:12.5px">github.com/NAMAN-CHHEDA/smokesentry/pulls</td></tr>
+    <tr><td>Lessons learned</td><td>Slide 17, and Section VII of the report.</td><td>slide 17 · report §VII</td></tr>
+    <tr><td>Teamwork</td><td>Module owners, a shared CONTEXT.md status log (137 entries), CRediT statement.</td><td class="mono" style="font-size:12.5px">CONTEXT.md · .github/CODEOWNERS · slide 20</td></tr>
+    <tr><td>Pair programming</td><td>AI pair programming with Claude Code and Cursor (co-authored commits), human review on PRs. We kept no log of live human pair sessions.</td><td>"Co-authored-by" commit trailers: 87 Claude, 18 Cursor</td></tr>
+    <tr><td>Agile / scrum</td><td>Final sprint plan (Nov 15 – Dec 2) with task IDs, owners, due dates and gates. Tasks were tracked as PRs and status-log rows. We did not use Trello.</td><td>sprint plan PDF (uploaded on Canvas) · CONTEXT.md Change log</td></tr>
+    <tr><td>Slides</td><td>This animated HTML deck, synced to a presenter view with script and timers.</td><td class="mono" style="font-size:12.5px">raw.githack.com/ayushgawai/smokesentry-talk/main/deck.html</td></tr>
+    <tr><td>Saving the model</td><td>Checkpoints (best.pt) are saved and reloaded. Over 2 MB (88.7 MB and 13.1 MB), so they are on the team Drive. The demo loads saved predictions.</td><td class="mono" style="font-size:12.5px">drive.google.com/drive/folders/1vn7XEc-CghEaomRcss9RIXQyFxxSISfK → runs/</td></tr>
+    <tr><td>Creative techniques</td><td>Animated, synced HTML deck built with generative AI (Claude). Live dashboard demo and an AI-assisted elevator video.</td><td>this deck · youtu.be/-1KdbJYoFGY</td></tr>
+  </table>
+</section>
+
+<!-- 23 Appendix B tools -->
+<section class="slide" data-who="manav">
+  <div class="kicker">Appendix B · tools, generative AI and artifacts</div>
+  <div class="row" style="margin-top:30px">
+    <div class="card" style="flex:1"><h3>Tools</h3><p style="font-size:18px;margin-top:10px;line-height:1.6">Python · PyTorch · timm (DINOv2) · ncps (CfC) · Ultralytics YOLO11 · pytorch-grad-cam · scikit-learn · NumPy · pandas · Matplotlib · FastAPI · pytest · ruff · Git, GitHub and GitHub Actions · Google Drive · Colab · Kaggle · Overleaf / LaTeX · HTML and JavaScript (this deck) · RTX 5080 laptop GPU</p></div>
+    <div class="card" style="flex:1"><h3>Generative AI</h3><p style="font-size:18px;margin-top:10px;line-height:1.6">Claude and Claude Code (Anthropic): code generation and review, analysis scripts, drafting and editing text, this slide deck, citation checks, cloud-tag assistance. Cursor: coding assistant. Every number was copied from our evaluation output files and checked by a person. No data, results or references were generated by AI.</p></div>
+  </div>
+  <div class="card" style="margin-top:22px"><h3>Artifacts and sizes</h3>
+    <table class="t" style="margin-top:10px">
+      <tr><th>Artifact</th><th>Where</th><th>Size</th></tr>
+      <tr><td>Source code, configs, tests, report sources</td><td>GitHub repository</td><td>small (text)</td></tr>
+      <tr><td>All runs: 74 checkpoints, 124 prediction files, 129 JSON files</td><td>team Drive · runs/</td><td>~430 MB</td></tr>
+      <tr><td>DINOv2 run checkpoint · MobileNetV3 checkpoint</td><td>team Drive · runs/encoder-*/best.pt</td><td>88.7 MB · 13.1 MB</td></tr>
+      <tr><td>Frame archives for the demo and checks · demo recording</td><td>team Drive · frames/, demo/</td><td>0.53 + 2.65 GB · 4.9 MB</td></tr>
+    </table>
+  </div>
+</section>
+
 <div id="prog"></div>
-</div>
+</div></div>
 
-<script src="talk.js"></script>
 <script>
-const PREVIEW = new URLSearchParams(location.search).has('preview');
-if (PREVIEW) document.body.classList.add('static');
-const $ = s => document.querySelector(s);
-const KEY = 'smokesentry-talk';
+const KEY = 'smokesentry-final';
+const qs = new URLSearchParams(location.search);
+const PREVIEW = qs.has('preview');
+const STATIC = qs.has('static');
+const COLORS = {ayush:'#2dd4bf', naman:'#fbbf24', mansi:'#f472b6', manav:'#60a5fa'};
+const NAMES = {ayush:'Ayush Gawai', naman:'Naman Chheda', mansi:'Mansi Verma', manav:'Manav Patel'};
+const stage = document.getElementById('stage');
+const slides = [...document.querySelectorAll('.slide')];
+const N = slides.length;
+if (STATIC) document.body.classList.add('static');
 
-/* ---------- stage scaling ---------- */
-const stage = $('#stage');
-function fit(){ const s = Math.min(innerWidth / 1600, innerHeight / 900); stage.style.transform = `translate(-50%,-50%) scale(${s})`; }
-addEventListener('resize', fit); fit();
+// fires per split (index/stats.json)
+const SPLITS = [['train',176],['val',64],['test',57],['check',9],['test2 (2022+)',192],['omitted (mono)',26]];
+document.getElementById('splitbars').innerHTML = SPLITS.map(([n,v],i)=>`
+  <div style="display:grid;grid-template-columns:170px 1fr 56px;gap:12px;align-items:center;margin:8px 0;font-size:18px">
+    <span style="color:#cbd5e1">${n}</span>
+    <div style="height:22px"><div class="bar" style="--d:${1.1+i*.12};width:${v/192*100}%;height:100%;border-radius:6px;background:${n==='test'?'linear-gradient(90deg,#ff7a30,#ffb547)':n==='val'?'#2dd4bf':'rgba(148,163,184,.55)'}"></div></div>
+    <b style="font-family:'Space Grotesk'">${v}</b></div>`).join('');
 
-/* ---------- 45-tile grid (TILE 224, STRIDE 204, 5 x 9) ---------- */
-(function(){
-  const hot = new Set([12, 13]); let g = '';
-  for (let r = 0; r < 5; r++) for (let c = 0; c < 9; c++) {
-    const i = r * 9 + c, on = hot.has(i);
-    g += `<rect x="${c*204+3}" y="${r*204+3}" width="218" height="218" rx="6" fill="${on ? 'rgba(234,88,12,.28)' : 'none'}" stroke="${on ? '#ea580c' : 'rgba(255,255,255,.55)'}" stroke-width="${on ? 8 : 3}"/>`;
-  }
-  $('#tilegrid').innerHTML = g;
+// temporal experiment grid
+(() => {
+  const g = document.getElementById('grid'); const T = [1,2,4,8];
+  const rows = [['none (T=1 head)',[1,0,0,0]],['LSTM',[0,1,1,1]],['GRU',[0,1,1,1]],['CfC (liquid)',[0,1,1,1]]];
+  let h = '<div></div>' + T.map(t=>`<div style="text-align:center;font:600 15px 'Space Grotesk';color:#94a3b8">T = ${t}</div>`).join('');
+  rows.forEach(([n,on],r)=>{ h += `<div style="font:600 17px 'Space Grotesk';align-self:center">${n}</div>`;
+    on.forEach((v,c)=>{ const best = (n==='GRU'||n==='LSTM') && c===3;
+      const st = v ? (best ? 'background:linear-gradient(135deg,#fbbf24,#ff7a30);color:#1a1205' : 'background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.35);color:#fde68a') : 'background:rgba(255,255,255,.03);border:1px dashed rgba(148,163,184,.2);color:#475569';
+      h += `<div class="a z" style="--d:${.6+r*.25+c*.12};height:58px;border-radius:12px;display:grid;place-items:center;font:700 15px 'Space Grotesk';${st}">${v?(best?'best · 0.795':'3 seeds'):'–'}</div>`; }); });
+  g.innerHTML = h;
 })();
 
-/* ---------- HUD + progress ---------- */
-const slides = [...document.querySelectorAll('.slide')];
-const SP = TALK.speakers;
-$('#prog').innerHTML = slides.map(s => `<i style="background:${SP[s.dataset.who].color}"></i>`).join('');
-const progI = [...document.querySelectorAll('#prog i')];
+// test AP bars (report Table 3, healthy-seed means)
+(() => {
+  const D = [['Detector',.690,'#64748b'],['Single frame',.762,'#94a3b8'],['T=1 head',.769,'#a8b3c7'],['GRU T=2',.770,'#fcd34d'],['GRU T=4',.782,'#fbbf24'],['LSTM T=8',.795,'#ff9a3c'],['GRU T=8',.795,'#ff7a30']];
+  const lo=.60, hi=.82, H=370, el=document.getElementById('apbars');
+  let h = `<div style="position:absolute;left:0;right:0;bottom:40px;top:0">`;
+  [.65,.70,.75,.80].forEach(v=>{ const y=(v-lo)/(hi-lo)*H; h+=`<div style="position:absolute;left:44px;right:0;bottom:${y}px;border-top:1px dashed rgba(148,163,184,.15)"></div><div style="position:absolute;left:0;bottom:${y-9}px;font-size:13px;color:#64748b">${v.toFixed(2)}</div>`; });
+  const base=(.762-lo)/(hi-lo)*H, w=(840-56)/D.length;
+  D.forEach(([n,v,c],i)=>{ const x=50+i*w, hh=(v-lo)/(hi-lo)*H;
+    h+=`<div class="vbar" style="--d:${.6+i*.12};position:absolute;left:${x+12}px;width:${w-24}px;bottom:0;height:${hh}px;border-radius:10px 10px 4px 4px;background:${c}"></div>
+        <div class="a" style="--d:${1+i*.12};position:absolute;left:${x}px;width:${w}px;bottom:${hh+8}px;text-align:center;font:700 19px 'Space Grotesk'">${v.toFixed(3)}</div>
+        <div style="position:absolute;left:${x}px;width:${w}px;bottom:-30px;text-align:center;font-size:15px;color:#cbd5e1">${n}</div>`; });
+  h+=`<div class="a" style="--d:1.6;position:absolute;left:44px;right:0;bottom:${base}px;border-top:2px dashed rgba(255,255,255,.55)"></div><div class="a" style="--d:1.6;position:absolute;left:58px;width:100px;bottom:${base+6}px;font-size:13px;line-height:1.2;color:#cbd5e1">single-frame<br>baseline</div>`;
+  el.innerHTML = h + '</div>';
+})();
 
-/* ---------- navigation and sync ---------- */
+// tile overlays (geometry from smokesentry/data/tiling.py: 1856x1040 frame, 224 px tiles, stride 204, 5x9)
+document.querySelectorAll('.tiles').forEach(el=>{
+  const hot=(el.dataset.hot||'').split(',').map(Number), d0=+(el.dataset.d||0); let h='';
+  for(let i=0;i<45;i++){ const r=Math.floor(i/9), c=i%9, isHot=hot.includes(i);
+    h+=`<div class="tile${isHot?' hot':''}" style="--d:${isHot?d0+1.1:d0+i*.015};left:${c*204/1856*100}%;top:${r*204/1040*100}%;width:${224/1856*100}%;height:${224/1040*100}%"></div>`; }
+  el.innerHTML=h;
+});
+
+// tiny Python highlighter for the code cards
+document.querySelectorAll('pre.code code').forEach(c=>{
+  c.innerHTML = c.innerHTML.split('\n').map(line=>{
+    const i=line.indexOf('#'); let code=i>=0?line.slice(0,i):line, com=i>=0?line.slice(i):'';
+    code = code.replace(/(""".*?"""|"[^"]*")/g,'<span class="k5">$1</span>')
+      .replace(/(^|[^\w>])(def|return|if|else|for|in|and|any|None)(?=[\s:(])/g,'$1<span class="k1">$2</span>')
+      .replace(/\b(np|torch|math|self)\b/g,'<span class="k2">$1</span>');
+    return code + (com?`<span class="k3">${com}</span>`:'');
+  }).join('\n');
+});
+
+// speaker badges, numbers, progress bar
+const prog = document.getElementById('prog');
+slides.forEach((s,i)=>{
+  const w=s.dataset.who; s.style.setProperty('--c', COLORS[w]);
+  s.insertAdjacentHTML('beforeend', `<div class="who"><i></i>${NAMES[w]}</div><div class="num">${String(i+1).padStart(2,'0')} / ${N}</div>`);
+  const d=document.createElement('div'); d.style.background=COLORS[w]; prog.appendChild(d);
+});
+
+// count-up numbers
+function count(slide){
+  slide.querySelectorAll('[data-n]').forEach(el=>{
+    const v=+el.dataset.n, dec=+(el.dataset.dec||0), pre=el.dataset.pre||'', suf=el.dataset.suf||'';
+    const fmt=x=>pre+(dec?x.toFixed(dec):Math.round(x).toLocaleString('en-US'))+suf;
+    if (STATIC || matchMedia('(prefers-reduced-motion: reduce)').matches){ el.textContent=fmt(v); return; }
+    const host=el.closest('.a'), delay=host?(parseFloat(host.style.getPropertyValue('--d'))||0)*1000:0, t0=performance.now()+delay+150, dur=1300;
+    el.textContent=fmt(0);
+    const step=t=>{ const k=Math.min(1,Math.max(0,(t-t0)/dur)); el.textContent=fmt(v*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+}
+
+// navigation and sync with presenter.html (BroadcastChannel + localStorage + window.opener)
 let cur = -1;
 const bc = (!PREVIEW && 'BroadcastChannel' in window) ? new BroadcastChannel(KEY) : null;
-function go(n, send = true){
-  n = Math.max(0, Math.min(slides.length - 1, n));
+function go(n, send){
+  n = Math.max(0, Math.min(N-1, n|0));
   if (n === cur) return;
+  if (cur >= 0) slides[cur].classList.remove('on');
   cur = n;
-  slides.forEach((s, i) => s.classList.toggle('active', i === n));
-  const sp = SP[slides[n].dataset.who];
-  $('#hdot').style.background = sp.color; $('#hdot').style.color = sp.color;
-  $('#hname').textContent = sp.name + ' · ' + sp.part;
-  $('#hnum').textContent = (n + 1) + ' / ' + slides.length;
-  progI.forEach((p, i) => p.classList.toggle('on', i <= n));
-  if (PREVIEW) return;
-  history.replaceState(null, '', '#' + (n + 1));
-  try { localStorage.setItem(KEY + '-slide', n); } catch (e) {}
-  if (send && bc) bc.postMessage({type: 'goto', n});
+  const s = slides[cur];
+  void s.offsetWidth;
+  s.classList.add('on'); count(s);
+  [...prog.children].forEach((d,i)=>d.classList.toggle('done', i<=cur));
+  if (!PREVIEW){
+    history.replaceState(null,'','#'+(cur+1));
+    if (send){
+      try{ localStorage.setItem(KEY+'-slide', cur); }catch(e){}
+      if (bc) bc.postMessage({type:'goto', n:cur});
+      try{ if (window.opener) window.opener.postMessage({type:'goto', n:cur, from:'deck'}, '*'); }catch(e){}
+    }
+  }
 }
-if (bc) bc.onmessage = e => { if (e.data && e.data.type === 'goto') go(e.data.n, false); };
-addEventListener('message', e => { if (e.data && typeof e.data.goto === 'number') go(e.data.goto, false); });
-let start = parseInt(location.hash.slice(1), 10) - 1;
-if (isNaN(start)) { try { start = +(localStorage.getItem(KEY + '-slide') || 0); } catch (e) { start = 0; } }
+if (bc) bc.onmessage = e => { if (e.data && e.data.type==='goto') go(e.data.n, false); };
+addEventListener('storage', e => { if (!PREVIEW && e.key===KEY+'-slide' && e.newValue!=null) go(+e.newValue, false); });
+addEventListener('message', e => { const d=e.data||{}; if (d.type==='goto') go(d.n, false); });
+
+let start = parseInt(location.hash.slice(1),10) - 1;
+if (isNaN(start)) { try { start = +(localStorage.getItem(KEY+'-slide') || 0); } catch(e) { start = 0; } }
 go(start, false);
 
 if (!PREVIEW){
   addEventListener('keydown', e => {
-    const k = e.key;
-    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); go(cur + 1); }
-    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); go(cur - 1); }
-    else if (k === 'Home') go(0);
-    else if (k === 'End') go(slides.length - 1);
-    else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+    if (['ArrowRight','PageDown',' ','Enter'].includes(e.key)) { e.preventDefault(); go(cur+1, true); }
+    else if (['ArrowLeft','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); go(cur-1, true); }
+    else if (e.key==='Home') go(0, true);
+    else if (e.key==='End') go(N-1, true);
+    else if (e.key==='f' || e.key==='F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(()=>{}); }
   });
-  let tx = null;
-  addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive: true});
-  addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); tx = null; });
+  stage.addEventListener('click', e => { if (e.target.closest('a')) return; go(cur + (e.clientX < innerWidth/4 ? -1 : 1), true); });
 }
+
+function fit(){ const k=Math.min(innerWidth/1600, innerHeight/900); stage.style.transform=`scale(${k})`; }
+addEventListener('resize', fit); fit();
 </script>
 </body>
 </html>
