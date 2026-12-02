@@ -279,14 +279,25 @@ window.TALK = {
   },
   {
    "title": "Thank you", "who": "manav", "secs": 15,
-   "cue": "Stay here for questions. Each slide's owner answers; the guide has all prepared answers.",
+   "cue": "Stay here for questions. General questions are below (owner in brackets). For a question about a specific slide, click that slide in the timeline to see its prepared answers.",
    "say": [
     "To sum up: plus 0.033 AP, false alarms cut to about 2 per hour, and 51 milliseconds per frame.",
     "Thank you! We're happy to take questions."
    ],
    "qa": [
-    { "q": "How is this different from SmokeyNet?", "a": "SmokeyNet uses tile labels and a fixed two-frame window. We train from frame labels only, treat window length and time gaps as variables, and compare liquid and recurrent models on cached features." },
-    { "q": "What's next?", "a": "More seeds, the 2022+ fires we held out, and a run on SmokeyNet's own split for a direct comparison." }
+    { "q": "[Naman] What is new compared with existing solutions like SmokeyNet?", "a": "SmokeyNet trains tile classifiers with tile labels and a fixed two-frame window. We train from frame labels only, treat window length and real time gaps as variables, and compare liquid (CfC), LSTM and GRU heads on cached frozen features. We also add a collapse-aware evaluation and a cloud-stratified false-alarm analysis with a second human tagger. Our split differs, so we don't claim to beat its F1." },
+    { "q": "[Naman] What's the main takeaway in one sentence?", "a": "Looking at eight frames instead of one gives about 0.03 more AP, half the false alarms and roughly three-minute-earlier alarms, and a GRU does this more reliably than the liquid network." },
+    { "q": "[Manav] Why DINOv2 and not a CNN or fine-tuning?", "a": "Our MobileNetV3 encoder stayed near chance (val AP 0.54) under frame-only labels. Frozen DINOv2 reached 0.876 with the same labels. Keeping it frozen let us cache features once, which made 42 temporal runs take about an hour." },
+    { "q": "[Ayush] How do you know you didn't overfit to the test set?", "a": "Every choice (threshold, alarm θ and k, early stopping, best configuration) was made on validation. Test was scored once per model after the code freeze, with run_eval --tune-on-val re-deriving settings from validation predictions only." },
+    { "q": "[Ayush] What evaluation metrics did you use?", "a": "ROC-AUC, average precision, precision, recall, F1 (plus F1 at 0.5 against always-smoke), time to detection, penalized time to detection, share detected within 2 and 5 minutes, false alarms per camera-hour, cloud-stratified false-positive rate, detector mAP@50 and mAP@50-95, a pointing game for heatmaps, bootstrap intervals over fires, seed spread, and latency." },
+    { "q": "[Manav] How did you handle having no pixel labels?", "a": "Multiple-instance learning: the frame score is the maximum of the 45 tile scores, trained against the frame label. Positives in the first 180 seconds after ignition are left out of the loss, because the smoke is too small to see at tile scale." },
+    { "q": "[Ayush] What compute did you use?", "a": "One RTX 5080 laptop GPU for encoder training, feature extraction and the 42 temporal runs, plus Kaggle GPUs for the 30 runs on MobileNet features. The two encoder trainings took 8.7 and 23.7 GPU-hours; the temporal sweep about an hour." },
+    { "q": "[Manav] Where is the saved model, and can you reload it?", "a": "best.pt checkpoints are in the team Drive runs folder (88.7 MB DINOv2 run, 13.1 MB MobileNetV3). The DINOv2 checkpoint reload and feature extraction were validated on a second machine." },
+    { "q": "[Manav] How did you use generative AI?", "a": "Claude Code and Cursor for coding and review, drafting text and these slides, and assisting the cloud tags. Every reported number comes from our evaluation output files and was checked by a person; the cloud tags were checked by an independent human tagger." },
+    { "q": "[Naman] What are the main limitations?", "a": "Three seeds and 57 test fires, so gains are modest with wide intervals; every model drops from validation to test; and it's evaluated on archived fires only, as a research prototype." },
+    { "q": "[Mansi] Could it run in the real world?", "a": "Speed isn't the problem: 51 ms per frame on a GPU and about a second on a laptop CPU, against one frame a minute. The bigger work is keeping false alarms low on cloudy days and testing it live with operators." },
+    { "q": "[Naman] Sustainability and impact?", "a": "Earlier detection supports SDG 13 (climate action), 15 (life on land), 11 (communities at the wildland edge) and 3 (health from smoke). The compute footprint is small because features are cached once." },
+    { "q": "[Naman] What would you do next?", "a": "More seeds, score the 2022+ fires we held out, run on SmokeyNet's split for a direct comparison, and try a training recipe that stabilizes CfC." }
    ]
   },
   {
