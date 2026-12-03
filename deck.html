@@ -323,38 +323,10 @@ a{color:#c2410c}
         <div class="card stat" style="flex:1;padding:18px 20px"><b id="rpP" style="font-size:44px">0.999</b><span>p(smoke)</span></div>
         <div class="card stat" style="flex:1;padding:18px 20px"><b class="em" style="font-size:44px">+176 s</b><span>alarm after first plume</span></div>
       </div>
-      <div class="a r" style="--d:1.2"><span class="tag" style="background:rgba(251,113,133,.16);color:#fb7185;font-size:15px"><span class="pulse">●</span> Live app next</span></div>
     </div>
   </div>
 </section>
 
-<!-- 7 Live demo -->
-<section class="slide" data-who="ayush">
-  <div class="kicker a">Live demo</div>
-  <h2 class="a" style="--d:.1">Now in the <span class="em">real app</span>.</h2>
-  <div class="row" style="margin-top:30px;gap:34px;align-items:flex-start">
-    <div class="a z" style="--d:.3;width:920px;flex:none;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(15,23,42,.25)">
-      <div style="height:42px;background:#0d1424;display:flex;align-items:center;gap:8px;padding:0 16px">
-        <i style="width:12px;height:12px;border-radius:50%;background:#fb7185"></i><i style="width:12px;height:12px;border-radius:50%;background:#fbbf24"></i><i style="width:12px;height:12px;border-radius:50%;background:#4ade80"></i>
-        <span class="mono" style="margin-left:14px;flex:1;background:#060a14;border-radius:8px;padding:5px 14px;font-size:15px;color:#cbd5e1">http://127.0.0.1:8000</span>
-        <span class="tag" style="background:rgba(251,113,133,.2);color:#fb7185;font-size:13px"><span class="pulse">●</span> LIVE</span>
-      </div>
-      <div style="position:relative">
-        <img src="img/app.png" alt="SmokeSentry replay app" style="display:block;width:920px">
-        <div class="democur"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#111" stroke-width="1.5"/></svg><span></span></div>
-      </div>
-    </div>
-    <div class="col" style="flex:1;gap:12px">
-      <div class="lbl a" style="--d:.5">What we'll click</div>
-      <div class="card step a r" style="--d:.7"><b class="em">1</b><span>Fire <b>30 Sep 2019 · om-s-mobo-c</b></span></div>
-      <div class="card step a r" style="--d:.9"><b class="em">2</b><span>Model <b>GRU · 8 frames</b></span></div>
-      <div class="card step a r" style="--d:1.1"><b class="em">3</b><span>Evidence <b>YOLO boxes + Grad-CAM</b></span></div>
-      <div class="card step a r" style="--d:1.3;border-color:rgba(255,122,48,.55)"><b class="em">4</b><span>Play → <b>alarm at +176 s</b></span></div>
-      <div class="card step a r" style="--d:1.5"><b class="em">5</b><span>Encoder view → <b>tiles light up</b></span></div>
-      <a class="chip mono a" style="--d:1.8;font-size:15px;text-decoration:none;margin-top:6px" href="https://youtu.be/-1KdbJYoFGY" target="_blank"><i></i>Backup video · youtu.be/-1KdbJYoFGY</a>
-    </div>
-  </div>
-</section>
 
 <!-- 8 Code walkthrough -->
 <section class="slide" data-who="ayush">
@@ -462,6 +434,34 @@ a{color:#c2410c}
       <div class="card stat a r" style="--d:.9"><b><span class="bad">6.7</span> → <span class="good">3.5</span> <span style="font-size:30px">min</span></b><span>time to detection, misses penalized</span></div>
       <div class="card stat a r" style="--d:1.2"><b><span class="bad">4.38</span> → <span class="good">2.90</span></b><span>false alarms per camera-hour</span></div>
       <div class="a r lbl" style="--d:1.4">single frame → GRU T=8 · test split</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 Live demo -->
+<section class="slide" data-who="naman">
+  <div class="kicker a">Live demo</div>
+  <h2 class="a" style="--d:.1">Now in the <span class="em">real app</span>.</h2>
+  <div class="row" style="margin-top:30px;gap:34px;align-items:flex-start">
+    <div class="a z" style="--d:.3;width:920px;flex:none;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(15,23,42,.25)">
+      <div style="height:42px;background:#0d1424;display:flex;align-items:center;gap:8px;padding:0 16px">
+        <i style="width:12px;height:12px;border-radius:50%;background:#fb7185"></i><i style="width:12px;height:12px;border-radius:50%;background:#fbbf24"></i><i style="width:12px;height:12px;border-radius:50%;background:#4ade80"></i>
+        <span class="mono" style="margin-left:14px;flex:1;background:#060a14;border-radius:8px;padding:5px 14px;font-size:15px;color:#cbd5e1">http://127.0.0.1:8000</span>
+        <span class="tag" style="background:rgba(251,113,133,.2);color:#fb7185;font-size:13px"><span class="pulse">●</span> LIVE</span>
+      </div>
+      <div style="position:relative">
+        <img src="img/app.png" alt="SmokeSentry replay app" style="display:block;width:920px">
+        <div class="democur"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#111" stroke-width="1.5"/></svg><span></span></div>
+      </div>
+    </div>
+    <div class="col" style="flex:1;gap:12px">
+      <div class="lbl a" style="--d:.5">What we'll click</div>
+      <div class="card step a r" style="--d:.7"><b class="em">1</b><span>Fire <b>30 Sep 2019 · om-s-mobo-c</b></span></div>
+      <div class="card step a r" style="--d:.9"><b class="em">2</b><span>Model <b>GRU · 8 frames</b></span></div>
+      <div class="card step a r" style="--d:1.1"><b class="em">3</b><span>Evidence <b>YOLO boxes + Grad-CAM</b></span></div>
+      <div class="card step a r" style="--d:1.3;border-color:rgba(255,122,48,.55)"><b class="em">4</b><span>Play → <b>alarm at +176 s</b></span></div>
+      <div class="card step a r" style="--d:1.5"><b class="em">5</b><span>Encoder view → <b>tiles light up</b></span></div>
+      <a class="chip mono a" style="--d:1.8;font-size:15px;text-decoration:none;margin-top:6px" href="https://youtu.be/-1KdbJYoFGY" target="_blank"><i></i>Backup video · youtu.be/-1KdbJYoFGY</a>
     </div>
   </div>
 </section>
@@ -747,11 +747,11 @@ a{color:#c2410c}
   <div class="kicker">Appendix · rubric criteria and evidence</div>
   <table class="t" style="margin-top:16px;font-size:15.5px">
     <tr><th style="width:230px">Criterion</th><th style="width:470px">How</th><th>Evidence</th></tr>
-    <tr><td>Code walkthrough</td><td>Slide 8: five core functions, live in VS Code</td><td class="mono" style="font-size:13px">github.com/NAMAN-CHHEDA/smokesentry</td></tr>
+    <tr><td>Code walkthrough</td><td>Slide 7: five core functions, live in VS Code</td><td class="mono" style="font-size:13px">github.com/NAMAN-CHHEDA/smokesentry</td></tr>
     <tr><td>Presentation · timing</td><td>Fixed speaker order, per-slide timers</td><td class="mono" style="font-size:13px">raw.githack.com/ayushgawai/smokesentry-talk/main/presenter.html</td></tr>
     <tr><td>Discussion / Q&amp;A</td><td>Prepared answers per slide</td><td class="mono" style="font-size:13px">raw.githack.com/ayushgawai/smokesentry-talk/main/guide.html</td></tr>
-    <tr><td>Demo</td><td>Slide 7: live replay app + backup video</td><td class="mono" style="font-size:13px">youtu.be/-1KdbJYoFGY</td></tr>
-    <tr><td>Visualization</td><td>Split chart, tile grid, heatmaps, seed scatter, trade-off, cloud chart</td><td>slides 4, 6, 11, 12, 14–18</td></tr>
+    <tr><td>Demo</td><td>Slide 12: live replay app + backup video</td><td class="mono" style="font-size:13px">youtu.be/-1KdbJYoFGY</td></tr>
+    <tr><td>Visualization</td><td>Split chart, tile grid, heatmaps, seed scatter, trade-off, cloud chart</td><td>slides 4, 6, 10, 11, 14–18</td></tr>
     <tr><td>Version control</td><td>Slide 22: public GitHub, 42 merged PRs, CI</td><td class="mono" style="font-size:13px">github.com/NAMAN-CHHEDA/smokesentry/pulls</td></tr>
     <tr><td>Lessons learned</td><td>Slide 20 · report §VII</td><td>slide 20</td></tr>
     <tr><td>Teamwork</td><td>Module owners, shared status log, CRediT</td><td class="mono" style="font-size:13px">CONTEXT.md · .github/CODEOWNERS</td></tr>

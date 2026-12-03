@@ -8,8 +8,8 @@
 // Every number comes from runs/*/metrics_*.json, the latency JSONs, index/stats.json or the final report.
 window.TALK = {
  "speakers": {
-  "ayush": { "name": "Ayush Gawai",  "color": "#2dd4bf", "part": "Problem, architecture, data, evaluation, demo" },
-  "naman": { "name": "Naman Chheda", "color": "#fbbf24", "part": "Temporal model and results" },
+  "ayush": { "name": "Ayush Gawai",  "color": "#2dd4bf", "part": "Problem, architecture, data, evaluation, code walkthrough" },
+  "naman": { "name": "Naman Chheda", "color": "#fbbf24", "part": "Temporal model, results, live demo" },
   "mansi": { "name": "Mansi Verma",  "color": "#f472b6", "part": "Detector, Grad-CAM, clouds" },
   "manav": { "name": "Manav Patel",  "color": "#60a5fa", "part": "Encoder, speed, lessons, team" }
  },
@@ -94,22 +94,6 @@ window.TALK = {
    ]
   },
   {
-   "title": "Live demo", "who": "ayush", "secs": 90,
-   "cue": "Switch to the browser tab http://127.0.0.1:8000. Data split Test · Camera sequence 30 Sep 2019 · om-s-mobo-c · Scoring model GRU temporal head · 8 frames · Detector boxes YOLO11s · Heatmap source Grad-CAM · check Threshold θ shows 0.3 (press Reset or type 0.3) · Speed 100–200× · Play from start. Then switch Scoring model to the DINOv2 encoder to show the tile grid. If anything fails, play youtu.be/-1KdbJYoFGY. Come back to the deck with the presenter view.",
-   "say": [
-    "Now the same thing in our live app. It reads saved predictions and runs no model, so it doesn't need a GPU.",
-    "I pick the test fire from 30 September, our GRU with eight frames, and turn on the detector boxes and the Grad-CAM heatmap.",
-    "When I press play, watch the timeline at the bottom. The score stays low before ignition, and then the alarm fires at 176 seconds.",
-    "The boxes and the heatmap are evidence for whoever gets the alert. They explain the alarm, but they don't decide it.",
-    "And if I switch to the encoder, you can see the tiles on the plume light up."
-   ],
-   "qa": [
-    { "q": "Why switch models to show the tiles?", "a": "The temporal head's own tile output only trains on pre-ignition frames, because there are no tile labels, so it's near zero. The encoder's tile scores are the ones that localize smoke." },
-    { "q": "Does the app run the model live?", "a": "No. It replays predictions saved by our evaluation, so what you see matches the reported numbers exactly. Speed isn't the issue: the model takes 51 ms per frame on a GPU, which Manav shows later." },
-    { "q": "How do I run it myself?", "a": "From the repo: python -m smokesentry.app.server --data-root <frames> --runs-root <runs>, then open port 8000. The README has the steps." }
-   ]
-  },
-  {
    "title": "Code walkthrough", "who": "ayush", "secs": 120,
    "cue": "Switch to VS Code. Five tabs open, left to right: (1) smokesentry/encoder/models.py → line 79 DinoV2Tile (forward at 108). (2) smokesentry/encoder/train.py → line 83 mil_pool (the max is line 87). (3) smokesentry/temporal/models.py → line 71 TileTemporal.forward (dt appended at 84, GRU at 94); then line 160 SmokeSentryHead.forward. (4) smokesentry/temporal/alarm.py → line 15 alarm_mask. (5) smokesentry/eval/run_eval.py → line 125 tune_on_val (choose_operating_point at 140). About 20 seconds per tab, then back to the deck.",
    "say": [
@@ -172,12 +156,29 @@ window.TALK = {
    "say": [
     "Finally, the alarms themselves. This plot trades detection delay against false alarms, and lower left is better.",
     "The best temporal model alarms after about three and a half minutes on test, against almost seven for the single frame, and with fewer false alarms.",
-    "Numbers tell us how often it's right. Mansi will show you where the model actually looks, and where it gets fooled."
+    "Numbers are one thing. Let me show you the model running on a real fire."
    ],
-   "handoff": "→ Mansi: \"…where the model actually looks, and where it gets fooled.\"",
    "qa": [
     { "q": "Which GRU is on this slide?", "a": "GRU T=8 with the max aggregator, which had the best alarm trade-off. The previous slide's GRU T=8 uses the transformer. Both are in the report." },
     { "q": "How stable is 3.5 minutes?", "a": "The seed standard deviation is about 2 minutes, so we read it as roughly three minutes earlier." }
+   ]
+  },
+  {
+   "title": "Live demo", "who": "naman", "secs": 90,
+   "cue": "Switch to the browser tab http://127.0.0.1:8000. Data split Test · Camera sequence 30 Sep 2019 · om-s-mobo-c · Scoring model GRU temporal head · 8 frames · Detector boxes YOLO11s · Heatmap source Grad-CAM · check Threshold θ shows 0.3 (press Reset or type 0.3) · Speed 100–200× · Play from start. Then switch Scoring model to the DINOv2 encoder to show the tile grid. If anything fails, play youtu.be/-1KdbJYoFGY. Then come back to the deck.",
+   "say": [
+    "Now let's see all of this in our live app. It replays the predictions our evaluation saved, so it needs no GPU.",
+    "I pick the test fire from 30 September, our GRU with eight frames, and turn on the detector boxes and the Grad-CAM heatmap.",
+    "When I press play, watch the timeline at the bottom. The score stays low before ignition, and then the alarm fires at 176 seconds.",
+    "The boxes and the heatmap are evidence for whoever gets the alert. They explain the alarm, but they don't decide it.",
+    "And if I switch to the encoder, you can see the tiles on the plume light up.",
+    "Those boxes and heatmaps are Mansi's part. Mansi, over to you."
+   ],
+   "handoff": "→ Mansi: \"Those boxes and heatmaps are Mansi's part.\"",
+   "qa": [
+    { "q": "Why switch models to show the tiles?", "a": "The temporal head's own tile output only trains on pre-ignition frames, because there are no tile labels, so it's near zero. The encoder's tile scores are the ones that localize smoke." },
+    { "q": "Does the app run the model live?", "a": "No. It replays predictions saved by our evaluation, so what you see matches the reported numbers exactly. Speed isn't the issue: the model takes 51 ms per frame on a GPU, which Manav shows later." },
+    { "q": "How do I run it myself?", "a": "From the repo: python -m smokesentry.app.server --data-root <frames> --runs-root <runs>, then open port 8000. The README has the steps." }
    ]
   },
   /* ================= MANSI ================= */
