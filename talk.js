@@ -56,12 +56,10 @@ window.TALK = {
   },
   {
    "title": "Data", "who": "ayush", "secs": 50,
-   "cue": "Code: open smokesentry/data/tiling.py and point at frame_to_tiles (5 × 9 tiles, 224 px, stride 204).",
    "say": [
     "Our data is FIgLib from the HPWREN camera network: 524 real fires and about 41 thousand frames, from forty minutes before smoke appears to forty minutes after.",
     "We split by fire, never by frame, so no view of a test fire is ever seen in training. That gives 64 validation and 57 test fires.",
-    "Two things we found while exploring the data shaped everything else. Every split is about half smoke frames, so accuracy and F1 alone can fool you. And 98 fires have missing frames, which we never fill in.",
-    "In VS Code, this is tiling.py. It's the one place the tile grid is defined, and every stage imports it."
+    "Two things we found while exploring the data shaped everything else. Every split is about half smoke frames, so accuracy and F1 alone can fool you. And 98 fires have missing frames, which we never fill in."
    ],
    "qa": [
     { "q": "Why not use SmokeyNet's split?", "a": "Its split list wasn't reachable, so we made our own: by fire, a seeded hash, 60/20/20, with 2022 and later held out." },
@@ -71,11 +69,9 @@ window.TALK = {
   },
   {
    "title": "Evaluation", "who": "ayush", "secs": 55,
-   "cue": "Code: open smokesentry/temporal/alarm.py (alarm_mask), then smokesentry/eval/run_eval.py and show the --tune-on-val flag.",
    "say": [
     "To keep the numbers honest, we chose everything on the 64 validation fires, froze the code, and then scored the 57 test fires once.",
     "The alarm rule is simple: the probability has to stay above theta for k frames in a row, so a one-frame spike gets ignored.",
-    "Here's that rule in alarm.py. The evaluation and the app share this exact function. And run_eval with tune-on-val re-derives the settings from validation predictions only.",
     "On the right are the metrics we report for every model: ranking metrics, precision and recall, time to detection, false alarms per camera-hour, and confidence intervals."
    ],
    "qa": [
@@ -85,21 +81,48 @@ window.TALK = {
    ]
   },
   {
-   "title": "Watch it work + live demo", "who": "ayush", "secs": 120,
-   "cue": "Let the replay loop once while you narrate, then switch to the app tab: split test · fire 20190930_FIRE_om-s-mobo-c · run temporal-gru-dinov2s-frozen-v1-T8-s2 · detector on · speed 200 · Play. Then switch the run to encoder-dinov2s-frozen-s0 to show the tile grid. If the app fails, play youtu.be/-1KdbJYoFGY.",
+   "title": "Watch it work", "who": "ayush", "secs": 50,
+   "cue": "Let the replay loop once while you narrate (about 25 seconds).",
    "say": [
     "This animation is our real model output on a held-out fire, frame by frame.",
     "The chart is the GRU's smoke probability. Before ignition you'll see it go above the line a couple of times. Those are real false alarms, and we report them.",
-    "Right after the fire starts, the score jumps to almost one, and the alarm fires at 176 seconds. The highlighted tiles are the encoder's tile scores, sitting right on the plume.",
-    "Now let me show you the live app. It reads saved predictions and runs no model, so it doesn't need a GPU.",
-    "Here's the same fire with the detector boxes, and if I switch to the encoder run, you can see the tile grid light up on the smoke.",
+    "Right after the fire starts, the score jumps to almost one, and the alarm fires at 176 seconds. The highlighted tiles are the encoder's tile scores, sitting right on the plume."
+   ],
+   "qa": [
+    { "q": "How many false alarms on this fire?", "a": "Two, about nine and seven minutes before ignition. Across the test split, GRU T=8 raises about 2 false alarms per camera-hour, against 4.9 for the single-frame encoder." },
+    { "q": "How were the demo fires chosen?", "a": "By eye, before looking at any model output: a clear plume, a cloudy morning and one with a missing frame." }
+   ]
+  },
+  {
+   "title": "Live demo", "who": "ayush", "secs": 90,
+   "cue": "Switch to the browser tab http://127.0.0.1:8000. Data split Test · Camera sequence 30 Sep 2019 · om-s-mobo-c · Scoring model GRU temporal head · 8 frames · Detector boxes YOLO11s · Heatmap source Grad-CAM · check Threshold θ shows 0.3 (press Reset or type 0.3) · Speed 100–200× · Play from start. Then switch Scoring model to the DINOv2 encoder to show the tile grid. If anything fails, play youtu.be/-1KdbJYoFGY. Come back to the deck with the presenter view.",
+   "say": [
+    "Now the same thing in our live app. It reads saved predictions and runs no model, so it doesn't need a GPU.",
+    "I pick the test fire from 30 September, our GRU with eight frames, and turn on the detector boxes and the Grad-CAM heatmap.",
+    "When I press play, watch the timeline at the bottom. The score stays low before ignition, and then the alarm fires at 176 seconds.",
+    "The boxes and the heatmap are evidence for whoever gets the alert. They explain the alarm, but they don't decide it.",
+    "And if I switch to the encoder, you can see the tiles on the plume light up."
+   ],
+   "qa": [
+    { "q": "Why switch models to show the tiles?", "a": "The temporal head's own tile output only trains on pre-ignition frames, because there are no tile labels, so it's near zero. The encoder's tile scores are the ones that localize smoke." },
+    { "q": "Does the app run the model live?", "a": "No. It replays predictions saved by our evaluation, so what you see matches the reported numbers exactly. Speed isn't the issue: the model takes 51 ms per frame on a GPU, which Manav shows later." },
+    { "q": "How do I run it myself?", "a": "From the repo: python -m smokesentry.app.server --data-root <frames> --runs-root <runs>, then open port 8000. The README has the steps." }
+   ]
+  },
+  {
+   "title": "Code walkthrough", "who": "ayush", "secs": 70,
+   "cue": "In VS Code: (1) smokesentry/data/tiling.py → frame_to_tiles. (2) smokesentry/temporal/alarm.py → alarm_mask. (3) smokesentry/eval/run_eval.py → the --tune-on-val flag (tune_on_val). Each teammate opens their own files during their part, as shown on the slide.",
+   "say": [
+    "Before I hand over, a quick look at the code. Each of us opens our own files during our part, in the order on this slide.",
+    "First, tiling.py. It's the one place the tile grid is defined: 5 by 9 tiles, 224 pixels, stride 204. Every stage imports it, so nothing can drift.",
+    "Next, alarm.py. This is the alarm rule: the score has to stay above theta for k frames in a row. The evaluation and the app share this exact function.",
+    "And run_eval. With tune-on-val, it picks every setting from validation predictions only, and then scores test once.",
     "That's the system end to end. Naman will now show what the temporal models actually bought us."
    ],
    "handoff": "→ Naman: \"…what the temporal models actually bought us.\"",
    "qa": [
-    { "q": "Why switch runs to show the tiles?", "a": "The temporal head's own tile output only trains on pre-ignition frames, because there are no tile labels, so it's near zero. The encoder's tile scores are the ones that localize smoke." },
-    { "q": "How many false alarms on this fire?", "a": "Two, about nine and seven minutes before ignition. Across the test split, GRU T=8 raises about 2 false alarms per camera-hour, against 4.9 for the single-frame encoder." },
-    { "q": "How were the demo fires chosen?", "a": "By eye, before looking at any model output: a clear plume, a cloudy morning and one with a missing frame." }
+    { "q": "How is the code organized?", "a": "One package, smokesentry/, with a folder per stage: data, encoder, temporal, detector, explain, eval, app. Each folder has an owner in CODEOWNERS, and contracts.py checks every file one stage writes for another." },
+    { "q": "How do you test it?", "a": "313 pytest tests that run on CPU on fake data, plus ruff. CI runs both on every pull request, and a PR can't merge if they fail." }
    ]
   },
   /* ================= NAMAN ================= */
@@ -262,12 +285,27 @@ window.TALK = {
    "title": "Teamwork", "who": "manav", "secs": 35,
    "cue": "Optional: show CONTEXT.md, .github/CODEOWNERS and .github/workflows/ci.yml in VS Code.",
    "say": [
-    "On teamwork: one GitHub repo, 144 commits and 40 merged pull requests, with CI running 313 tests on each one.",
-    "Every task had an ID in our sprint plan, its own branch and pull request, a status entry, and a teammate's review before merging. We also pair-programmed with AI tools, Claude Code and Cursor."
+    "On teamwork: one GitHub repo, 146 commits and 42 merged pull requests, with CI running 313 tests on each one.",
+    "Every task had an ID in our sprint plan, its own branch and pull request, a status entry in CONTEXT.md, and a teammate's review before merging."
    ],
    "qa": [
     { "q": "How did you track the sprint?", "a": "A sprint plan with task IDs, owners, due dates and 'done when' gates, plus CONTEXT.md, where every commit adds a status entry. The sprint plan is uploaded on Canvas." },
     { "q": "How did you avoid merge conflicts in the shared status file?", "a": "Simple rules: edit only your own lines, add new rows at the top, and merge main before asking for review." }
+   ]
+  },
+  {
+   "title": "Version control + pair programming", "who": "manav", "secs": 50,
+   "cue": "Optional: open github.com/NAMAN-CHHEDA/smokesentry/pulls in the browser, or run git log in the VS Code terminal to show a Co-authored-by line.",
+   "say": [
+    "Everything lives in one public GitHub repo. Each task got its own branch, and every branch came back to main through a reviewed pull request. That's what this graph shows, with real branch names.",
+    "For pair programming, each of us paired with an AI assistant, Claude Code or Cursor. The person drove: picked the task, made the design calls and decided what to keep. The assistant navigated: drafted code and tests.",
+    "Git records it. 101 of our 146 commits carry a Co-authored-by line, like these two.",
+    "Our experience: it was fast for drafts and tests, but we still had to check its work. So a teammate reviewed every pull request, and every number we report comes from our evaluation files."
+   ],
+   "qa": [
+    { "q": "Is the repo public?", "a": "Yes: github.com/NAMAN-CHHEDA/smokesentry. The pull requests, reviews and CI runs are all visible there." },
+    { "q": "Why call this pair programming?", "a": "It follows the driver and navigator roles: the person drives the decisions, the assistant suggests and drafts. A teammate's review on every PR is the second human check." },
+    { "q": "Which tools?", "a": "Claude Code and Cursor. The Co-authored-by line in each commit names the tool or model that helped." }
    ]
   },
   {

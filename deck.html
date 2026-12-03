@@ -10,19 +10,19 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#070b14;--card:#111a2d;--card2:#16213a;--line:rgba(148,163,184,.16);
-  --ink:#eef3ff;--muted:#9aabc9;--dim:#64748b;
-  --ember:#ff7a30;--ember2:#ffb547;--good:#4ade80;--bad:#fb7185;--blue:#60a5fa;
-  --ayush:#2dd4bf;--naman:#fbbf24;--mansi:#f472b6;--manav:#60a5fa;
+  --bg:#f7f9fc;--card:#ffffff;--card2:#ffffff;--line:rgba(15,23,42,.11);
+  --ink:#0f172a;--muted:#475569;--dim:#64748b;
+  --ember:#ea580c;--ember2:#f59e0b;--good:#16a34a;--bad:#e11d48;--blue:#2563eb;
+  --ayush:#0d9488;--naman:#d97706;--mansi:#db2777;--manav:#2563eb;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#000;overflow:hidden}
+html,body{height:100%;background:#e2e8f0;overflow:hidden}
 body{font-family:Inter,system-ui,sans-serif;color:var(--ink)}
 #viewport{position:fixed;inset:0;display:grid;place-items:center}
 #stage{position:relative;width:1600px;height:900px;flex:none;background:var(--bg);overflow:hidden}
 .slide{position:absolute;inset:0;padding:60px 88px 80px;opacity:0;visibility:hidden;transform:scale(1.015);
   transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1),visibility 0s .6s;
-  background:radial-gradient(1200px 600px at 100% -10%,rgba(255,122,48,.09),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(96,165,250,.07),transparent 60%),var(--bg)}
+  background:radial-gradient(1200px 600px at 100% -10%,rgba(234,88,12,.07),transparent 60%),radial-gradient(900px 500px at -10% 110%,rgba(37,99,235,.06),transparent 60%),var(--bg)}
 .slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease,transform .8s cubic-bezier(.2,.7,.2,1),visibility 0s}
 .kicker{display:flex;align-items:center;gap:12px;font:600 15px 'Space Grotesk';letter-spacing:.22em;text-transform:uppercase;color:var(--c,var(--ember))}
 .kicker::before{content:"";width:34px;height:3px;border-radius:2px;background:var(--c,var(--ember))}
@@ -33,16 +33,16 @@ p{color:var(--muted);font-size:22px;line-height:1.5}
 .em{background:linear-gradient(90deg,var(--ember),var(--ember2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .mono{font-family:'JetBrains Mono',monospace}
 .row{display:flex;gap:28px}.col{display:flex;flex-direction:column;gap:18px}
-.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:22px;padding:24px 26px}
-.paper{background:#f8fafc;border-radius:20px;padding:14px;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:24px 26px;box-shadow:0 10px 30px rgba(15,23,42,.07)}
+.paper{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;box-shadow:0 14px 40px rgba(15,23,42,.10)}
 .paper img{display:block;width:100%;border-radius:10px}
 .stat b{display:block;font:700 60px/1 'Space Grotesk';letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .stat>span{display:block;color:var(--muted);font-size:19px;margin-top:10px;line-height:1.35}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:17px;color:#d6e0f5}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:17px;color:#1e293b}
 .chip i{width:9px;height:9px;border-radius:50%;background:var(--c,var(--ember))}
 .lbl{font:600 13px 'Space Grotesk';letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
-.tag{display:inline-block;font:700 13px 'Space Grotesk';letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:8px;background:rgba(255,122,48,.14);color:var(--ember2)}
-.good{color:var(--good)}.bad{color:var(--bad)}.w{color:#fff}
+.tag{display:inline-block;font:700 13px 'Space Grotesk';letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:8px;background:rgba(234,88,12,.10);color:#c2410c}
+.good{color:var(--good)}.bad{color:var(--bad)}.w{color:var(--ink)}
 .who{position:absolute;left:88px;bottom:28px;display:flex;align-items:center;gap:10px;font:600 15px 'Space Grotesk';letter-spacing:.08em;color:var(--muted);z-index:3}
 .who i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .num{position:absolute;right:88px;bottom:28px;font:600 15px 'Space Grotesk';color:var(--dim);font-variant-numeric:tabular-nums;z-index:3}
@@ -87,7 +87,7 @@ p{color:var(--muted);font-size:22px;line-height:1.5}
 @keyframes layer{0%,100%{opacity:.25}20%{opacity:1;filter:brightness(1.3)}}
 .cellpulse{animation:none}
 .slide.on .cellpulse{animation:cellp 2.4s ease-in-out infinite;animation-delay:calc(var(--d,0) * 1s)}
-@keyframes cellp{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,0);border-color:rgba(251,191,36,.35)}15%{box-shadow:0 0 26px 6px rgba(251,191,36,.55);border-color:#fbbf24}}
+@keyframes cellp{0%,100%{box-shadow:0 0 0 0 rgba(251,191,36,0);border-color:rgba(217,119,6,.45)}15%{box-shadow:0 0 26px 6px rgba(251,191,36,.55);border-color:#fbbf24}}
 .travel{offset-rotate:0deg;opacity:0}
 .slide.on .travel{animation:travel 2.4s linear infinite;animation-delay:calc(var(--d,0) * 1s)}
 @keyframes travel{0%{offset-distance:0%;opacity:0}8%{opacity:1}92%{opacity:1}100%{offset-distance:100%;opacity:0}}
@@ -107,16 +107,23 @@ p{color:var(--muted);font-size:22px;line-height:1.5}
 .static .a,.static .bar,.static .vbar,.static .draw,.static .kb,.static .tile,.static .fly,.static .wipe{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important;clip-path:none!important}
 .static .slide{transition:none}
 @media (prefers-reduced-motion:reduce){.a,.bar,.vbar,.draw,.kb,.tile,.fly,.wipe{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important;clip-path:none!important}}
-.shot{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.shot{position:relative;border-radius:18px;overflow:hidden;box-shadow:0 18px 50px rgba(15,23,42,.22)}
 .shot img{display:block;width:100%}
 .tiles{position:absolute;inset:0}
-.box{position:absolute;border-radius:18px;background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line)}
-.cap{font:700 19px 'Space Grotesk';color:#fff}
+.box{position:absolute;border-radius:18px;background:#fff;box-shadow:0 8px 24px rgba(15,23,42,.07);border:1px solid var(--line)}
+.cap{font:700 19px 'Space Grotesk';color:var(--ink)}
 .sub{font-size:14.5px;color:var(--muted);margin-top:4px;line-height:1.35}
 table.t{border-collapse:collapse;width:100%}
 table.t th{font:600 13px 'Space Grotesk';letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
-table.t td{padding:10px 12px;border-bottom:1px solid rgba(148,163,184,.08);color:#d6e0f5;vertical-align:top;line-height:1.35}
-a{color:var(--ember2)}
+table.t td{padding:10px 12px;border-bottom:1px solid rgba(15,23,42,.07);color:#1e293b;vertical-align:top;line-height:1.35}
+a{color:#c2410c}
+.step{padding:14px 18px;display:flex;gap:14px;align-items:center}.step>b{font:700 30px 'Space Grotesk';width:26px}.step span{font-size:18px;color:var(--muted)}.step span b{color:var(--ink)}
+.term{background:#0f172a;border-radius:16px;padding:16px 20px;box-shadow:0 14px 40px rgba(15,23,42,.18)}.term div{white-space:pre;font-size:14.5px;line-height:1.6;color:#e2e8f0}
+.democur{position:absolute;left:9.2%;top:79.2%;width:26px;height:26px;margin:-3px 0 0 -4px;z-index:2;pointer-events:none}
+.democur span{position:absolute;left:-12px;top:-12px;width:30px;height:30px;border-radius:50%;border:3px solid #ff7a30;opacity:0}
+.slide.on .democur{animation:cur 9s ease-in-out 2s infinite both}.slide.on .democur span{animation:clk 1.8s ease-out 2s infinite}
+@keyframes cur{0%,12%,100%{left:24.7%;top:18.1%}20%,32%{left:46.1%;top:18.1%}40%,52%{left:57.4%;top:18.1%}60%,72%{left:67.1%;top:18.1%}80%,92%{left:9.2%;top:79.2%}}
+@keyframes clk{0%{opacity:1;transform:scale(.4)}60%,100%{opacity:0;transform:scale(1.6)}}
 </style>
 </head>
 <body>
@@ -127,11 +134,11 @@ a{color:var(--ember2)}
 <!-- 1 Title -->
 <section class="slide" data-who="ayush" style="padding:0">
   <div style="position:absolute;inset:0;overflow:hidden"><img class="kb" src="img/fire_plus10.jpg" alt="" style="position:absolute;left:380px;top:0;width:1600px;height:900px;object-fit:cover;transform-origin:1108px 285px"></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#070b14 0%,#070b14 24%,rgba(7,11,20,.85) 45%,rgba(7,11,20,.05) 62%,rgba(7,11,20,.25) 100%)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(90deg,#f7f9fc 0%,#f7f9fc 24%,rgba(247,249,252,.9) 45%,rgba(247,249,252,.05) 62%,rgba(247,249,252,.15) 100%)"></div>
   <div style="position:absolute;left:96px;top:150px;width:900px">
     <div class="a" style="--d:.1;display:flex;align-items:center;gap:18px"><img src="img/logo.png" alt="" style="height:78px"><span class="kicker" style="--c:var(--ember2)">DATA 255 · Group 6</span></div>
     <h1 class="a" style="--d:.3;margin-top:26px">Smoke<span class="em">Sentry</span></h1>
-    <p class="a" style="--d:.6;font-size:36px;color:#e6edff;margin-top:24px;font-weight:500">See the smoke before it becomes the fire.</p>
+    <p class="a" style="--d:.6;font-size:36px;color:var(--muted);margin-top:24px;font-weight:500">See the smoke before it becomes the fire.</p>
     <div class="a" style="--d:1;display:flex;gap:12px;flex-wrap:wrap;margin-top:56px">
       <span class="chip" style="--c:var(--ayush)"><i></i>Ayush Gawai</span>
       <span class="chip" style="--c:var(--naman)"><i></i>Naman Chheda</span>
@@ -232,7 +239,7 @@ a{color:var(--ember2)}
     <!-- alarm -->
     <div class="box a z" style="--d:9.4;left:1180px;top:340px;width:244px;height:250px;padding:18px 20px;text-align:center;border-color:rgba(255,122,48,.7);background:linear-gradient(180deg,rgba(255,122,48,.2),var(--card))">
       <div class="ring" style="--d:10;font-size:72px;line-height:1;margin-top:10px">🔔</div>
-      <div style="font:700 30px 'Space Grotesk';color:var(--ember2);margin-top:10px">ALARM</div>
+      <div style="font:700 30px 'Space Grotesk';color:var(--ember);margin-top:10px">ALARM</div>
       <div class="sub">p ≥ θ for k frames<br>+176 s after first plume</div>
     </div>
   </div>
@@ -279,7 +286,7 @@ a{color:var(--ember2)}
           <line x1="20" y1="80" x2="690" y2="80" stroke="#ffb547" stroke-dasharray="6 6" stroke-width="2"/>
           <text x="24" y="70" fill="#ffb547" font-size="18" font-family="Space Grotesk">θ</text>
           <line x1="380" y1="10" x2="380" y2="180" stroke="#64748b" stroke-width="2"/>
-          <text x="388" y="178" fill="#94a3b8" font-size="15" font-family="Inter">ignition</text>
+          <text x="388" y="178" fill="#64748b" font-size="15" font-family="Inter">ignition</text>
           <polyline class="draw" style="--len:900;--d:1.1" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linejoin="round" points="20,150 60,144 100,152 140,138 180,146 220,66 250,140 290,148 330,142 370,146 400,130 430,74 460,58 490,46 530,42 570,40 610,44 650,38 690,42"/>
           <circle cx="490" cy="46" r="12" fill="#ff7a30" class="a" style="--d:2.4"/>
           <text x="507" y="30" fill="#ff7a30" font-size="18" font-family="Space Grotesk" font-weight="700" class="a" style="--d:2.5">ALARM</text>
@@ -296,7 +303,7 @@ a{color:var(--ember2)}
 
 <!-- 6 Watch it work: real replay + live demo -->
 <section class="slide" data-who="ayush" id="replaySlide">
-  <div class="kicker a">Watch it work · then live demo</div>
+  <div class="kicker a">Watch it work</div>
   <h2 class="a" style="--d:.1">A real held-out fire, <span class="em">replayed</span>.</h2>
   <div class="row" style="margin-top:34px;gap:24px">
     <div class="shot a z" style="--d:.3;width:980px;height:549px;flex:none">
@@ -321,6 +328,54 @@ a{color:var(--ember2)}
   </div>
 </section>
 
+<!-- 7 Live demo -->
+<section class="slide" data-who="ayush">
+  <div class="kicker a">Live demo</div>
+  <h2 class="a" style="--d:.1">Now in the <span class="em">real app</span>.</h2>
+  <div class="row" style="margin-top:30px;gap:34px;align-items:flex-start">
+    <div class="a z" style="--d:.3;width:920px;flex:none;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 24px 60px rgba(15,23,42,.25)">
+      <div style="height:42px;background:#0d1424;display:flex;align-items:center;gap:8px;padding:0 16px">
+        <i style="width:12px;height:12px;border-radius:50%;background:#fb7185"></i><i style="width:12px;height:12px;border-radius:50%;background:#fbbf24"></i><i style="width:12px;height:12px;border-radius:50%;background:#4ade80"></i>
+        <span class="mono" style="margin-left:14px;flex:1;background:#060a14;border-radius:8px;padding:5px 14px;font-size:15px;color:#cbd5e1">http://127.0.0.1:8000</span>
+        <span class="tag" style="background:rgba(251,113,133,.2);color:#fb7185;font-size:13px"><span class="pulse">●</span> LIVE</span>
+      </div>
+      <div style="position:relative">
+        <img src="img/app.png" alt="SmokeSentry replay app" style="display:block;width:920px">
+        <div class="democur"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#111" stroke-width="1.5"/></svg><span></span></div>
+      </div>
+    </div>
+    <div class="col" style="flex:1;gap:12px">
+      <div class="lbl a" style="--d:.5">What we'll click</div>
+      <div class="card step a r" style="--d:.7"><b class="em">1</b><span>Fire <b>30 Sep 2019 · om-s-mobo-c</b></span></div>
+      <div class="card step a r" style="--d:.9"><b class="em">2</b><span>Model <b>GRU · 8 frames</b></span></div>
+      <div class="card step a r" style="--d:1.1"><b class="em">3</b><span>Evidence <b>YOLO boxes + Grad-CAM</b></span></div>
+      <div class="card step a r" style="--d:1.3;border-color:rgba(255,122,48,.55)"><b class="em">4</b><span>Play → <b>alarm at +176 s</b></span></div>
+      <div class="card step a r" style="--d:1.5"><b class="em">5</b><span>Encoder view → <b>tiles light up</b></span></div>
+      <a class="chip mono a" style="--d:1.8;font-size:15px;text-decoration:none;margin-top:6px" href="https://youtu.be/-1KdbJYoFGY" target="_blank"><i></i>Backup video · youtu.be/-1KdbJYoFGY</a>
+    </div>
+  </div>
+</section>
+
+<!-- 8 Code walkthrough map -->
+<section class="slide" data-who="ayush">
+  <div class="kicker a">Code walkthrough · live in VS Code</div>
+  <h2 class="a" style="--d:.1">Four stops, <span class="em">in talk order</span>.</h2>
+  <svg class="abs" style="left:88px;top:206px;width:1424px;height:40px;overflow:visible" viewBox="0 0 1424 40">
+    <line x1="170" y1="20" x2="1254" y2="20" stroke="rgba(100,116,139,.45)" stroke-width="3" class="draw" style="--len:1100;--d:.4"/>
+    <circle r="9" fill="#ff7a30" class="travel" style="offset-path:path('M170 20 H1254');--d:1.6"/>
+    <circle cx="170" cy="20" r="13" fill="#fff" stroke="#14b8a6" stroke-width="5" class="a z" style="--d:0.5"/>
+    <circle cx="531" cy="20" r="13" fill="#fff" stroke="#d97706" stroke-width="5" class="a z" style="--d:0.75"/>
+    <circle cx="893" cy="20" r="13" fill="#fff" stroke="#db2777" stroke-width="5" class="a z" style="--d:1.0"/>
+    <circle cx="1254" cy="20" r="13" fill="#fff" stroke="#2563eb" stroke-width="5" class="a z" style="--d:1.25"/>
+  </svg>
+  <div id="codestops" style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:96px"></div>
+  <div class="a" style="--d:2.6;display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;justify-content:center">
+    <span class="chip mono" style="font-size:16px"><i style="background:#16a34a"></i>github.com/NAMAN-CHHEDA/smokesentry · public</span>
+    <span class="chip"><i></i>contracts.py checks every file passed between stages</span>
+    <span class="chip"><i></i>313 tests · ruff + pytest in CI</span>
+  </div>
+</section>
+
 <!-- ============================ NAMAN ============================ -->
 
 <!-- 7 Temporal: animated -->
@@ -330,12 +385,12 @@ a{color:var(--ember2)}
   <div class="abs" style="left:88px;top:200px;width:1424px;height:560px">
     <div id="filmstrip" class="abs" style="left:0;top:0;width:1424px;height:190px"></div>
     <svg class="abs" style="left:0;top:250px;overflow:visible" width="1424" height="80">
-      <path id="hpath" d="M75 40 H1250" stroke="rgba(251,191,36,.35)" stroke-width="3" fill="none"/>
+      <path id="hpath" d="M75 40 H1250" stroke="rgba(217,119,6,.45)" stroke-width="3" fill="none"/>
       <g class="a f" style="--d:3"><path class="flow" d="M1290 40 H1340" stroke="#ff7a30" stroke-width="3"/></g>
     </svg>
     <div id="grucells" class="abs" style="left:0;top:260px;width:1300px;height:60px"></div>
-    <div class="abs travel" style="--d:2.8;left:0;top:290px;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#fff;box-shadow:0 0 22px 8px rgba(251,191,36,.85);offset-path:path('M75 0 H1250')"></div>
-    <div class="box a z" style="--d:3.2;left:1340px;top:232px;width:84px;height:116px;display:grid;place-items:center;text-align:center;border-color:rgba(255,122,48,.7)"><div><div style="font:700 13px 'Space Grotesk';color:var(--muted)">p</div><div style="font:700 24px 'Space Grotesk';color:var(--ember2)">0.999</div></div></div>
+    <div class="abs travel" style="--d:2.8;left:0;top:290px;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#f59e0b;box-shadow:0 0 22px 8px rgba(245,158,11,.6);offset-path:path('M75 0 H1250')"></div>
+    <div class="box a z" style="--d:3.2;left:1340px;top:232px;width:84px;height:116px;display:grid;place-items:center;text-align:center;border-color:rgba(255,122,48,.7)"><div><div style="font:700 13px 'Space Grotesk';color:var(--muted)">p</div><div style="font:700 24px 'Space Grotesk';color:var(--ember)">0.999</div></div></div>
     <div class="abs a" style="--d:3.6;left:0;top:420px;display:flex;gap:14px;flex-wrap:wrap;width:1424px;font-size:19px">
       <span class="chip" style="--c:var(--naman)"><i></i>none · LSTM · GRU · CfC (liquid)</span>
       <span class="chip" style="--c:var(--naman)"><i></i>T = 1 · 2 · 4 · 8 frames</span>
@@ -398,8 +453,8 @@ a{color:var(--ember2)}
     <div class="card a" style="--d:.4;width:820px;padding:30px 32px">
       <div class="lbl" style="margin-bottom:26px">Smoke mAP@50</div>
       <div style="display:grid;grid-template-columns:200px 1fr 90px;gap:26px 18px;align-items:center;font-size:21px">
-        <span>D-Fire</span><div style="height:40px;background:rgba(255,255,255,.05);border-radius:10px"><div class="bar" style="--d:.8;width:85.1%;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--mansi),#f9a8d4)"></div></div><b style="font:700 28px 'Space Grotesk'">0.851</b>
-        <span>FIgLib check</span><div style="height:40px;background:rgba(255,255,255,.05);border-radius:10px"><div class="bar" style="--d:1.2;width:26%;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--bad),#fda4af)"></div></div><b style="font:700 28px 'Space Grotesk'">0.260</b>
+        <span>D-Fire</span><div style="height:40px;background:rgba(15,23,42,.06);border-radius:10px"><div class="bar" style="--d:.8;width:85.1%;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--mansi),#f9a8d4)"></div></div><b style="font:700 28px 'Space Grotesk'">0.851</b>
+        <span>FIgLib check</span><div style="height:40px;background:rgba(15,23,42,.06);border-radius:10px"><div class="bar" style="--d:1.2;width:26%;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--bad),#fda4af)"></div></div><b style="font:700 28px 'Space Grotesk'">0.260</b>
       </div>
       <div class="row a" style="--d:1.8;margin-top:34px;gap:16px">
         <div class="card" style="flex:1;padding:18px 20px;text-align:center"><div style="font-size:40px">🔥</div><div class="sub">close, large smoke</div></div>
@@ -512,7 +567,7 @@ a{color:var(--ember2)}
     </div>
     <div class="box a z glow" style="--d:5.6;left:1234px;top:40px;width:190px;height:200px;padding:16px;text-align:center;border-color:rgba(255,122,48,.7)">
       <div class="lbl">frame score = max</div>
-      <div style="font:700 56px 'Space Grotesk';color:var(--ember2);margin-top:8px">1.00</div>
+      <div style="font:700 56px 'Space Grotesk';color:var(--ember);margin-top:8px">1.00</div>
       <div class="sub" style="font-size:16px;margin-top:6px">label: smoke <span class="good">✓</span></div>
     </div>
     <div class="abs a" style="--d:6.2;left:0;top:350px;width:1424px">
@@ -577,14 +632,59 @@ a{color:var(--ember2)}
   <div class="kicker a">Teamwork</div>
   <h2 class="a" style="--d:.15">Four owners, <span class="em">one repo</span>.</h2>
   <div class="row teamstats" style="margin-top:50px;gap:22px">
-    <div class="card stat a" style="--d:.3;flex:1"><b data-n="144">144</b><span>commits</span></div>
-    <div class="card stat a" style="--d:.45;flex:1"><b data-n="40">40</b><span>merged pull requests</span></div>
+    <div class="card stat a" style="--d:.3;flex:1"><b data-n="146">146</b><span>commits</span></div>
+    <div class="card stat a" style="--d:.45;flex:1"><b data-n="42">42</b><span>merged pull requests</span></div>
     <div class="card stat a" style="--d:.6;flex:1"><b data-n="313">313</b><span>tests in CI</span></div>
     <div class="card stat a" style="--d:.75;flex:1"><b data-n="137">137</b><span>status-log entries</span></div>
   </div>
   <div id="teamflow" style="display:flex;align-items:stretch;margin-top:56px"></div>
   <div class="a" style="--d:2.8;display:flex;gap:14px;margin-top:50px;flex-wrap:wrap;font-size:19px">
-    <span class="chip"><i></i>Sprint plan with task IDs</span><span class="chip"><i></i>CODEOWNERS per module</span><span class="chip"><i></i>AI pair programming: Claude Code · Cursor</span>
+    <span class="chip"><i></i>Sprint plan with task IDs</span><span class="chip"><i></i>CODEOWNERS per module</span><span class="chip"><i></i>Shared status log: CONTEXT.md</span>
+  </div>
+</section>
+
+<!-- 22 Version control + pair programming -->
+<section class="slide" data-who="manav">
+  <div class="kicker a">Version control · pair programming</div>
+  <h2 class="a" style="--d:.15">Public on GitHub, <span class="em">built in pairs</span>.</h2>
+  <div class="row" style="margin-top:40px;gap:34px;align-items:flex-start">
+    <div class="col" style="width:760px;flex:none;gap:16px">
+      <div class="card a" style="--d:.3;padding:18px 20px">
+        <div class="lbl">Branch → reviewed PR → main</div>
+        <svg viewBox="0 0 740 300" style="width:100%;margin-top:6px">
+          <line x1="20" y1="150" x2="730" y2="150" stroke="#0f172a" stroke-width="5" stroke-linecap="round" class="draw" style="--len:720;--d:.5"/>
+          <text x="20" y="182" font-family="Space Grotesk" font-weight="700" font-size="17" fill="#0f172a" class="a f" style="--d:.6">main</text>
+          <path d="M70 150 C100 150 100 70 140 70 H230 C270 70 270 150 300 150" fill="none" stroke="#14b8a6" stroke-width="4" class="draw" style="--len:330;--d:.9"/>
+          <path d="M200 150 C230 150 230 230 270 230 H370 C410 230 410 150 440 150" fill="none" stroke="#d97706" stroke-width="4" class="draw" style="--len:330;--d:1.3"/>
+          <path d="M350 150 C380 150 380 70 420 70 H510 C550 70 550 150 580 150" fill="none" stroke="#db2777" stroke-width="4" class="draw" style="--len:330;--d:1.7"/>
+          <path d="M520 150 C550 150 550 230 590 230 H690" fill="none" stroke="#2563eb" stroke-width="4" stroke-dasharray="0" class="draw" style="--len:260;--d:2.1"/>
+          <g class="a f" style="--d:1.4"><circle cx="160" cy="70" r="7" fill="#14b8a6"/><circle cx="210" cy="70" r="7" fill="#14b8a6"/><text x="150" y="50" font-family="JetBrains Mono" font-size="14" fill="#0f766e">ag/a10-replay</text><circle cx="300" cy="150" r="10" fill="#16a34a"/></g>
+          <g class="a f" style="--d:1.8"><circle cx="290" cy="230" r="7" fill="#d97706"/><circle cx="345" cy="230" r="7" fill="#d97706"/><text x="250" y="266" font-family="JetBrains Mono" font-size="14" fill="#b45309">nc/show-scoring-model</text><circle cx="440" cy="150" r="10" fill="#16a34a"/></g>
+          <g class="a f" style="--d:2.2"><circle cx="440" cy="70" r="7" fill="#db2777"/><circle cx="490" cy="70" r="7" fill="#db2777"/><text x="430" y="50" font-family="JetBrains Mono" font-size="14" fill="#be185d">mv/c7-in-runs</text><circle cx="580" cy="150" r="10" fill="#16a34a"/></g>
+          <g class="a f" style="--d:2.6"><circle cx="610" cy="230" r="7" fill="#2563eb"/><circle cx="690" cy="230" r="9" fill="#fff" stroke="#2563eb" stroke-width="3"/><text x="560" y="266" font-family="JetBrains Mono" font-size="14" fill="#1d4ed8">manav/demo-assets</text></g>
+          <g class="a f" style="--d:2.8"><circle cx="560" cy="22" r="7" fill="#16a34a"/><text x="574" y="27" font-family="Inter" font-size="14" fill="#475569">merged after review + CI</text></g>
+        </svg>
+      </div>
+      <div class="a" style="--d:3;display:flex;gap:12px;flex-wrap:wrap">
+        <span class="chip mono" style="font-size:16px"><i style="background:#16a34a"></i>github.com/NAMAN-CHHEDA/smokesentry · public</span>
+        <span class="chip"><i></i>42 merged PRs</span>
+      </div>
+    </div>
+    <div class="col" style="flex:1;gap:16px">
+      <div class="card stat a r" style="--d:.6;padding:20px 24px"><b><span class="em" data-n="101">101</span><span style="font-size:34px;color:var(--dim)"> / 146</span></b><span>commits co-written with an AI pair · Claude Code or Cursor</span></div>
+      <div class="a r term" style="--d:1">
+        <div class="mono"><span style="color:#94a3b8">$ git log</span>
+<span style="color:#fbbf24">2dd8f46</span> Naman Chheda · Replay page: show the Scoring model selector
+    <span style="color:#4ade80">Co-Authored-By: Claude Opus 5.5</span>
+<span style="color:#fbbf24">fb453e4</span> patel-manav20 · README: project page with verified results
+    <span style="color:#4ade80">Co-Authored-By: Claude Opus 5.5</span></div>
+      </div>
+      <div class="row a r" style="--d:1.4;gap:12px">
+        <div class="card" style="flex:1;padding:14px 16px"><div class="cap" style="font-size:17px">🧑‍💻 Human drives</div><div class="sub">task, design, what to keep</div></div>
+        <div class="card" style="flex:1;padding:14px 16px"><div class="cap" style="font-size:17px">🤖 AI navigates</div><div class="sub">drafts code and tests</div></div>
+        <div class="card" style="flex:1;padding:14px 16px"><div class="cap" style="font-size:17px">👀 Teammate reviews</div><div class="sub">every PR, CI gates merge</div></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -603,7 +703,7 @@ a{color:var(--ember2)}
 <!-- 21 Thanks -->
 <section class="slide" data-who="manav" style="padding:0">
   <div style="position:absolute;inset:0;overflow:hidden"><img class="kb" src="img/fire_plus10.jpg" alt="" style="width:100%;height:100%;object-fit:cover"></div>
-  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,20,.5),rgba(7,11,20,.95) 72%)"></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(247,249,252,.55),rgba(247,249,252,.97) 70%)"></div>
   <div style="position:absolute;left:0;right:0;top:150px;text-align:center">
     <img class="a" src="img/logo.png" alt="" style="height:92px;--d:.2">
     <h1 class="a" style="--d:.4;margin-top:20px;font-size:100px">Thank you. <span class="em">Questions?</span></h1>
@@ -624,15 +724,15 @@ a{color:var(--ember2)}
   <div class="kicker">Appendix · rubric criteria and evidence</div>
   <table class="t" style="margin-top:16px;font-size:15.5px">
     <tr><th style="width:230px">Criterion</th><th style="width:470px">How</th><th>Evidence</th></tr>
-    <tr><td>Code walkthrough</td><td>Live in VS Code during the talk</td><td class="mono" style="font-size:13px">github.com/NAMAN-CHHEDA/smokesentry</td></tr>
+    <tr><td>Code walkthrough</td><td>Slide 8 map, then each speaker opens their files in VS Code</td><td class="mono" style="font-size:13px">github.com/NAMAN-CHHEDA/smokesentry</td></tr>
     <tr><td>Presentation · timing</td><td>Fixed speaker order, per-slide timers</td><td class="mono" style="font-size:13px">raw.githack.com/ayushgawai/smokesentry-talk/main/presenter.html</td></tr>
     <tr><td>Discussion / Q&amp;A</td><td>Prepared answers per slide</td><td class="mono" style="font-size:13px">raw.githack.com/ayushgawai/smokesentry-talk/main/guide.html</td></tr>
-    <tr><td>Demo</td><td>Live replay app + backup video</td><td class="mono" style="font-size:13px">youtu.be/-1KdbJYoFGY</td></tr>
-    <tr><td>Visualization</td><td>Split chart, tile grid, heatmaps, seed scatter, trade-off, cloud chart</td><td>slides 4, 6, 9, 10, 12–16</td></tr>
-    <tr><td>Version control</td><td>Git + GitHub, 40 merged PRs, CI</td><td class="mono" style="font-size:13px">github.com/NAMAN-CHHEDA/smokesentry/pulls</td></tr>
-    <tr><td>Lessons learned</td><td>Slide 18 · report §VII</td><td>slide 18</td></tr>
+    <tr><td>Demo</td><td>Slide 7: live replay app + backup video</td><td class="mono" style="font-size:13px">youtu.be/-1KdbJYoFGY</td></tr>
+    <tr><td>Visualization</td><td>Split chart, tile grid, heatmaps, seed scatter, trade-off, cloud chart</td><td>slides 4, 6, 11, 12, 14–18</td></tr>
+    <tr><td>Version control</td><td>Slide 22: public GitHub, 42 merged PRs, CI</td><td class="mono" style="font-size:13px">github.com/NAMAN-CHHEDA/smokesentry/pulls</td></tr>
+    <tr><td>Lessons learned</td><td>Slide 20 · report §VII</td><td>slide 20</td></tr>
     <tr><td>Teamwork</td><td>Module owners, shared status log, CRediT</td><td class="mono" style="font-size:13px">CONTEXT.md · .github/CODEOWNERS</td></tr>
-    <tr><td>Pair programming</td><td>AI pair programming (Claude Code, Cursor) + PR review</td><td>"Co-authored-by" commit trailers</td></tr>
+    <tr><td>Pair programming</td><td>Slide 22: human drives, AI pair navigates, teammate reviews</td><td>101 of 146 commits carry a Co-authored-by trailer</td></tr>
     <tr><td>Agile / scrum</td><td>Sprint plan with task IDs, owners, due dates</td><td>sprint plan PDF (Canvas) · CONTEXT.md log</td></tr>
     <tr><td>Slides</td><td>Animated HTML deck + synced presenter view</td><td class="mono" style="font-size:13px">raw.githack.com/ayushgawai/smokesentry-talk/main/deck.html</td></tr>
     <tr><td>Saved model</td><td>best.pt checkpoints: 88.7 MB (DINOv2), 13.1 MB (MobileNetV3)</td><td class="mono" style="font-size:13px">drive.google.com/drive/folders/1vn7XEc-CghEaomRcss9RIXQyFxxSISfK</td></tr>
@@ -648,14 +748,14 @@ const REPLAY = {"fire":"20190930_FIRE_om-s-mobo-c","theta":0.3,"k":1,"curve":[[-
 const KEY = 'smokesentry-final';
 const qs = new URLSearchParams(location.search);
 const PREVIEW = qs.has('preview'), STATIC = qs.has('static');
-const COLORS = {ayush:'#2dd4bf', naman:'#fbbf24', mansi:'#f472b6', manav:'#60a5fa'};
+const COLORS = {ayush:'#0d9488', naman:'#d97706', mansi:'#db2777', manav:'#2563eb'};
 const NAMES = {ayush:'Ayush Gawai', naman:'Naman Chheda', mansi:'Mansi Verma', manav:'Manav Patel'};
 const stage = document.getElementById('stage');
 const slides = [...document.querySelectorAll('.slide')];
 const N = slides.length;
 const $ = id => document.getElementById(id);
 if (STATIC) document.body.classList.add('static');
-const heat = v => `rgba(255,${Math.round(150-90*v)},48,${(0.08+0.8*v).toFixed(2)})`;
+const heat = v => `rgba(255,${Math.round(150-90*v)},48,${(0.06+0.5*v).toFixed(2)})`;
 
 // --- tile geometry from smokesentry/data/tiling.py: 1856x1040 frame, 224 px tiles, stride 204, 5x9 grid
 const TX = c => c*204/1856, TY = r => r*204/1040, TW = 224/1856, TH = 224/1040;
@@ -679,8 +779,8 @@ document.querySelectorAll('.tiles').forEach(el=>{
   $('featgrid').innerHTML=f;
   // temporal window: 8 feature columns with real gaps (s) of the main demo fire, ending at +176 s
   const gaps=[59,60,60,64,56,60,60]; let g='';
-  for(let t=0;t<8;t++){ g+=`<div class="a" style="--d:${5.7+t*.1};width:44px;text-align:center"><div style="display:flex;flex-direction:column;gap:2px">${[0,1,2,3,4].map(k=>`<div style="height:10px;border-radius:2px;background:rgba(251,191,36,${(.2+.15*((t*3+k*7)%5)).toFixed(2)})"></div>`).join('')}</div><div class="cellpulse" style="--d:${6.4+t*.3};margin:10px auto 0;width:30px;height:30px;border-radius:50%;border:2px solid rgba(251,191,36,.35);background:#1a1407"></div><div style="font:600 11px 'Space Grotesk';color:#94a3b8;margin-top:6px">${t===7?'t':'t−'+(7-t)}</div></div>`;
-    if(t<7) g+=`<div class="a" style="--d:${5.75+t*.1};width:0;position:relative"><span style="position:absolute;top:22px;left:-14px;font:600 10px 'Space Grotesk';color:#fbbf24;background:#0b1222;padding:1px 3px;border-radius:4px">${gaps[t]}s</span></div>`; }
+  for(let t=0;t<8;t++){ g+=`<div class="a" style="--d:${5.7+t*.1};width:44px;text-align:center"><div style="display:flex;flex-direction:column;gap:2px">${[0,1,2,3,4].map(k=>`<div style="height:10px;border-radius:2px;background:rgba(251,191,36,${(.2+.15*((t*3+k*7)%5)).toFixed(2)})"></div>`).join('')}</div><div class="cellpulse" style="--d:${6.4+t*.3};margin:10px auto 0;width:30px;height:30px;border-radius:50%;border:2px solid rgba(217,119,6,.45);background:#fffbeb"></div><div style="font:600 11px 'Space Grotesk';color:#94a3b8;margin-top:6px">${t===7?'t':'t−'+(7-t)}</div></div>`;
+    if(t<7) g+=`<div class="a" style="--d:${5.75+t*.1};width:0;position:relative"><span style="position:absolute;top:22px;left:-14px;font:600 10px 'Space Grotesk';color:#b45309;background:#fff;padding:1px 3px;border-radius:4px">${gaps[t]}s</span></div>`; }
   $('gruwin').innerHTML=g;
   // attention: 45 dots on an arc into one node
   const A=$('attn'); let s=''; const cx=133, cy=150;
@@ -694,7 +794,7 @@ document.querySelectorAll('.tiles').forEach(el=>{
 // --- slide 4: fires per split (index/stats.json)
 $('splitbars').innerHTML=[['train',176],['val',64],['test',57],['check',9],['test2 (2022+)',192],['omitted',26]].map(([n,v],i)=>`
   <div style="display:grid;grid-template-columns:150px 1fr 56px;gap:12px;align-items:center;margin:10px 0;font-size:19px">
-    <span style="color:#cbd5e1">${n}</span>
+    <span style="color:#334155">${n}</span>
     <div style="height:24px"><div class="bar" style="--d:${1.1+i*.12};width:${v/192*100}%;height:100%;border-radius:6px;background:${n==='test'?'linear-gradient(90deg,#ff7a30,#ffb547)':n==='val'?'#2dd4bf':'rgba(148,163,184,.55)'}"></div></div>
     <b style="font-family:'Space Grotesk'">${v}</b></div>`).join('');
 
@@ -711,11 +811,11 @@ $('metricchips').innerHTML=['ROC-AUC','Average precision','Precision','Recall','
   $('rpChart').innerHTML=`
     ${[0,.5,1].map(v=>`<line x1="${L}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="rgba(148,163,184,.12)"/><text x="4" y="${y(v)+4}" fill="#64748b" font-size="11" font-family="Inter">${v}</text>`).join('')}
     <line x1="${L}" x2="${W-8}" y1="${y(R.theta)}" y2="${y(R.theta)}" stroke="#ffb547" stroke-dasharray="5 5"/><text x="${W-30}" y="${y(R.theta)-6}" fill="#ffb547" font-size="12" font-family="Space Grotesk">θ</text>
-    <line x1="${x(0)}" x2="${x(0)}" y1="${T}" y2="${H-B}" stroke="#64748b" stroke-width="1.5"/><text x="${x(0)+4}" y="${H-8}" fill="#94a3b8" font-size="11" font-family="Inter">ignition</text>
+    <line x1="${x(0)}" x2="${x(0)}" y1="${T}" y2="${H-B}" stroke="#64748b" stroke-width="1.5"/><text x="${x(0)+4}" y="${H-8}" fill="#64748b" font-size="11" font-family="Inter">ignition</text>
     <path d="${path}" fill="none" stroke="rgba(45,212,191,.18)" stroke-width="3"/>
     <path id="rpLine" d="" fill="none" stroke="#2dd4bf" stroke-width="3.5" stroke-linejoin="round"/>
     <g id="rpAlarm" opacity="0"><line x1="${x(176)}" x2="${x(176)}" y1="${T}" y2="${H-B}" stroke="#ff7a30" stroke-width="2"/><text x="${x(176)+6}" y="${T+14}" fill="#ff7a30" font-size="13" font-weight="700" font-family="Space Grotesk">ALARM</text></g>
-    <circle id="rpDot" r="6" fill="#fff" cx="${x(176)}" cy="${y(.999)}"/>`;
+    <circle id="rpDot" r="6" fill="#0f172a" cx="${x(176)}" cy="${y(.999)}"/>`;
   let tl=''; for(let i=0;i<45;i++){ const r=Math.floor(i/9), c=i%9; tl+=`<div style="position:absolute;left:${TX(c)*100}%;top:${TY(r)*100}%;width:${TW*100}%;height:${TH*100}%;border:1px solid rgba(255,255,255,.14);transition:background .25s"></div>`; }
   $('rpTiles').innerHTML=tl; const cells=[...$('rpTiles').children];
   R.frames.forEach(f=>{ const im=new Image(); im.src=`img/replay/${f.o}.jpg`; });
@@ -746,9 +846,9 @@ $('metricchips').innerHTML=['ROC-AUC','Average precision','Precision','Recall','
   O.forEach((o,i)=>{ const x=i*SP;
     h+=`<div class="a z" style="--d:${.4+i*.15};position:absolute;left:${x}px;top:0;width:${IM}px;text-align:center">
       <img src="img/t13_${o}.jpg" alt="" style="width:${IM}px;height:${IM}px;border-radius:12px;display:block;box-shadow:0 10px 30px rgba(0,0,0,.5);${o>=0?'outline:2px solid rgba(255,122,48,.6)':''}">
-      <div style="font:600 16px 'Space Grotesk';color:${o>=0?'#ffb547':'#94a3b8'};margin-top:8px">${o>0?'+':''}${o} s</div></div>`;
-    c+=`<div class="a z cellpulse" style="--d:${1.6+i*.12};position:absolute;left:${x+IM/2-30}px;top:0;width:60px;height:60px;border-radius:50%;border:2px solid rgba(251,191,36,.35);background:#1a1407;display:grid;place-items:center;font:700 14px 'Space Grotesk';color:#fde68a">GRU</div>`;
-    if(i<7) c+=`<div class="a" style="--d:${1.7+i*.12};position:absolute;left:${x+IM/2+SP/2-26}px;top:-30px;width:52px;text-align:center;font:700 14px 'Space Grotesk';color:#fbbf24">Δt ${O[i+1]-o}s</div>`; });
+      <div style="font:600 16px 'Space Grotesk';color:${o>=0?'#ea580c':'#64748b'};margin-top:8px">${o>0?'+':''}${o} s</div></div>`;
+    c+=`<div class="a z cellpulse" style="--d:${1.6+i*.12};position:absolute;left:${x+IM/2-30}px;top:0;width:60px;height:60px;border-radius:50%;border:2px solid rgba(217,119,6,.45);background:#fffbeb;display:grid;place-items:center;font:700 14px 'Space Grotesk';color:#b45309">GRU</div>`;
+    if(i<7) c+=`<div class="a" style="--d:${1.7+i*.12};position:absolute;left:${x+IM/2+SP/2-26}px;top:-30px;width:52px;text-align:center;font:700 14px 'Space Grotesk';color:#b45309">Δt ${O[i+1]-o}s</div>`; });
   $('filmstrip').innerHTML=h; $('grucells').innerHTML=c;
   [...$('grucells').querySelectorAll('.cellpulse')].forEach((el,i)=>el.style.animationDelay=`${1.6+i*.12}s, ${2.8+i*.3}s`);
 })();
@@ -762,8 +862,8 @@ $('metricchips').innerHTML=['ROC-AUC','Average precision','Precision','Recall','
   D.forEach(([n,v,c],i)=>{ const xx=50+i*w, hh=(v-lo)/(hi-lo)*H;
     h+=`<div class="vbar" style="--d:${.6+i*.12};position:absolute;left:${xx+12}px;width:${w-24}px;bottom:0;height:${hh}px;border-radius:10px 10px 4px 4px;background:${c}"></div>
         <div class="a" style="--d:${1+i*.12};position:absolute;left:${xx}px;width:${w}px;bottom:${hh+8}px;text-align:center;font:700 20px 'Space Grotesk'">${v.toFixed(3)}</div>
-        <div style="position:absolute;left:${xx}px;width:${w}px;bottom:-30px;text-align:center;font-size:15px;color:#cbd5e1">${n}</div>`; });
-  h+=`<div class="a" style="--d:1.6;position:absolute;left:44px;right:0;bottom:${base}px;border-top:2px dashed rgba(255,255,255,.55)"></div>`;
+        <div style="position:absolute;left:${xx}px;width:${w}px;bottom:-30px;text-align:center;font-size:15px;color:#334155">${n}</div>`; });
+  h+=`<div class="a" style="--d:1.6;position:absolute;left:44px;right:0;bottom:${base}px;border-top:2px dashed rgba(15,23,42,.35)"></div>`;
   $('apbars').innerHTML=h+'</div>';
 })();
 
@@ -784,6 +884,17 @@ $('metricchips').innerHTML=['ROC-AUC','Average precision','Precision','Recall','
 $('teamflow').innerHTML=[['Task ID','sprint plan'],['Branch','one per task'],['Pull request','+ status row'],['CI','ruff · pytest'],['Review','teammate'],['Merge','✓']].map(([a,b],i,arr)=>
   `<div class="card a" style="--d:${1+i*.25};flex:1;text-align:center;padding:30px 10px${i===arr.length-1?';border-color:rgba(74,222,128,.55)':''}"><div class="cap ${i===arr.length-1?'good':''}" style="font-size:22px">${a}</div><div class="sub">${b}</div></div>`+
   (i<arr.length-1?`<div class="a" style="--d:${1.1+i*.25};width:44px;display:grid;place-items:center;color:var(--ember);font-size:28px">→</div>`:'')).join('');
+
+// --- code walkthrough map: the files each speaker opens, in talk order
+$('codestops').innerHTML=[
+ ['ayush','Ayush · right now',[['data/tiling.py','frame_to_tiles'],['temporal/alarm.py','alarm_mask'],['eval/run_eval.py','--tune-on-val']]],
+ ['naman','Naman · in his part',[['temporal/models.py','TileTemporal.forward'],['eval/operating_points.py','collapsed-run flag']]],
+ ['mansi','Mansi · in her part',[['detector/train.py','YOLO11s fine-tune'],['explain/gradcam.py','frame_heatmap'],['explain/pointing.py','pointing_hit']]],
+ ['manav','Manav · in his part',[['encoder/models.py','DinoV2Tile'],['encoder/train.py','mil_pool'],['encoder/latency.py','timing harness']]]
+].map(([w,h,files],i)=>`<div class="card a" style="--d:${.7+i*.3};border-top:5px solid ${COLORS[w]};padding:22px 22px">
+  <div class="cap" style="color:${COLORS[w]};font-size:21px">${h}</div>
+  ${files.map(([f,fn],j)=>`<div class="a f" style="--d:${1+i*.3+j*.12};margin-top:14px"><div class="mono" style="font-size:15.5px;color:var(--ink)">smokesentry/${f}</div><div class="sub mono" style="font-size:13.5px">→ ${fn}</div></div>`).join('')}
+</div>`).join('');
 
 // --- speaker badges, numbers, progress
 const prog=$('prog');
