@@ -17,7 +17,7 @@ window.TALK = {
   /* ================= AYUSH ================= */
   {
    "title": "Title", "who": "ayush", "secs": 30,
-   "cue": "Before starting: VS Code open on the repo, replay app running at http://127.0.0.1:8000 in a browser tab.",
+   "cue": "Before starting: replay app running at http://127.0.0.1:8000 in a browser tab, and VS Code open with two tabs: smokesentry/temporal/models.py (line 66) and smokesentry/temporal/alarm.py (line 12).",
    "say": [
     "Hi everyone, we're Group 6, and this is SmokeSentry.",
     "I'm Ayush, and I'll hand over to Naman, then Mansi, then Manav.",
@@ -110,30 +110,28 @@ window.TALK = {
    ]
   },
   {
-   "title": "Code walkthrough", "who": "ayush", "secs": 70,
-   "cue": "In VS Code: (1) smokesentry/data/tiling.py → frame_to_tiles. (2) smokesentry/temporal/alarm.py → alarm_mask. (3) smokesentry/eval/run_eval.py → the --tune-on-val flag (tune_on_val). Each teammate opens their own files during their part, as shown on the slide.",
+   "title": "Code walkthrough", "who": "ayush", "secs": 50,
+   "cue": "Switch to VS Code (two tabs already open). Tab 1: smokesentry/temporal/models.py, line 66, TileTemporal.forward. Tab 2: smokesentry/temporal/alarm.py, line 12, alarm_mask. Then back to the deck.",
    "say": [
-    "Before I hand over, a quick look at the code. Each of us opens our own files during our part, in the order on this slide.",
-    "First, tiling.py. It's the one place the tile grid is defined: 5 by 9 tiles, 224 pixels, stride 204. Every stage imports it, so nothing can drift.",
-    "Next, alarm.py. This is the alarm rule: the score has to stay above theta for k frames in a row. The evaluation and the app share this exact function.",
-    "And run_eval. With tune-on-val, it picks every setting from validation predictions only, and then scores test once.",
+    "A quick look at the code, just the two functions that matter most.",
+    "First, models.py, the forward pass of our temporal model. The input is eight frames of features for all 45 tiles. We turn each tile into its own sequence, add the real time gap between frames, and run one shared GRU. Out comes one vector per tile.",
+    "Second, alarm.py. This is the whole alarm rule: the score has to stay above theta for k frames in a row. The evaluation and the app both call this exact function, so the demo matches our reported numbers.",
     "That's the system end to end. Naman will now show what the temporal models actually bought us."
    ],
    "handoff": "→ Naman: \"…what the temporal models actually bought us.\"",
    "qa": [
     { "q": "How is the code organized?", "a": "One package, smokesentry/, with a folder per stage: data, encoder, temporal, detector, explain, eval, app. Each folder has an owner in CODEOWNERS, and contracts.py checks every file one stage writes for another." },
-    { "q": "How do you test it?", "a": "313 pytest tests that run on CPU on fake data, plus ruff. CI runs both on every pull request, and a PR can't merge if they fail." }
+    { "q": "How do you test it?", "a": "313 pytest tests that run on CPU on fake data, plus ruff. CI runs both on every pull request, and a PR can't merge if they fail." },
+    { "q": "Where is the CfC (liquid) version?", "a": "Same forward function: kind='cfc' swaps the GRU for a CfC cell and passes the real time gaps as its timespans." }
    ]
   },
   /* ================= NAMAN ================= */
   {
    "title": "Temporal model", "who": "naman", "secs": 65,
-   "cue": "Code: open smokesentry/temporal/models.py and show TileTemporal.forward: each tile becomes a sequence, and dt is appended.",
    "say": [
     "Thanks, Ayush. So, does time actually help?",
     "This is tile 13 from that fire, over eight real frames. You can watch the smoke appear in the last one.",
     "Each frame's features go into a GRU cell, and the hidden state carries information forward, like that moving dot. Between frames we feed the real time gap, usually 60 seconds but sometimes more, so a missing frame isn't treated as normal.",
-    "In models.py, this is the forward pass. Each tile becomes its own sequence, and the time gap is appended as an extra input.",
     "We compared no temporal model, LSTM, GRU and CfC, the liquid network, with windows of one to eight frames and three seeds each. Thanks to the cache, that's 42 runs in about an hour."
    ],
    "qa": [
@@ -156,7 +154,6 @@ window.TALK = {
   },
   {
    "title": "Every seed", "who": "naman", "secs": 35,
-   "cue": "Optional code: open smokesentry/eval/operating_points.py, line ~95, where each run gets a collapsed flag (val ROC-AUC below the config threshold).",
    "say": [
     "This chart shows every single run. Green dots trained fine, red dots collapsed to a constant output.",
     "GRU and LSTM never collapsed, not once in 18 runs. CfC, the liquid network, collapsed in 8 of 12, and was never better when it did train. So GRU is our pick."
@@ -182,7 +179,6 @@ window.TALK = {
   /* ================= MANSI ================= */
   {
    "title": "Detector", "who": "mansi", "secs": 40,
-   "cue": "Code: open smokesentry/detector/train.py (YOLO11s on D-Fire).",
    "say": [
     "Thanks, Naman. I worked on the evidence layers, starting with a YOLO11s detector trained on the D-Fire dataset.",
     "On D-Fire it does great, 0.85 mAP for smoke. But on the FIgLib fires with public boxes, it drops to 0.26. D-Fire smoke is close and large, and our plumes are faint and far away.",
@@ -195,12 +191,10 @@ window.TALK = {
   },
   {
    "title": "Grad-CAM", "who": "mansi", "secs": 55,
-   "cue": "Code: open smokesentry/explain/gradcam.py (frame_heatmap), then smokesentry/explain/pointing.py (pointing_hit).",
    "say": [
     "Next, explanations. Watch the heatmap sweep in. This is Grad-CAM from our encoder on the demo fire.",
     "At three minutes, the heat sits on that faint wisp. At ten minutes, it covers the plume. And the model never saw a single smoke mask.",
-    "To measure this, we ran a pointing game: is the hottest pixel inside the smoke box? Grad-CAM hits 48 percent of the time, about 59 times better than a random point.",
-    "In gradcam.py we build a heatmap per tile and stitch the 45 tiles back into the frame, and pointing.py is the whole scoring rule in a few lines."
+    "To measure this, we ran a pointing game: is the hottest pixel inside the smoke box? Grad-CAM hits 48 percent of the time, about 59 times better than a random point."
    ],
    "qa": [
     { "q": "Which layer do you take the heatmap from?", "a": "The last transformer block of DINOv2. We reshape its 256 patch tokens into a 16 by 16 grid per tile, then stitch the tiles together." },
@@ -234,13 +228,11 @@ window.TALK = {
   /* ================= MANAV ================= */
   {
    "title": "Encoder and MIL", "who": "manav", "secs": 70,
-   "cue": "Code: open smokesentry/encoder/models.py (DinoV2Tile), then smokesentry/encoder/train.py and point at mil_pool (logits.amax).",
    "say": [
     "Thanks, Mansi. Let's go inside the deep learning part.",
     "A tile is cut into 16 by 16 patches, so 256 tokens. They pass through 12 frozen transformer blocks of DINOv2, and come out as one 384-number feature for the tile.",
     "But we only know whether the whole frame has smoke, not which tile. So we use multiple-instance learning: a smoky frame must have at least one smoky tile, so the frame's score is its highest tile score, and that's what we train against the frame label.",
-    "On the right are the real 45 tile scores at ten minutes. Two tiles hit 1.0, right on the plume, so the frame score is 1.0.",
-    "In train.py, that idea is one line: logits dot amax."
+    "On the right are the real 45 tile scores at ten minutes. Two tiles hit 1.0, right on the plume, so the frame score is 1.0."
    ],
    "qa": [
     { "q": "Why max and not mean?", "a": "A plume covers one or two of 45 tiles, so a mean would dilute it. Max says 'is there smoke anywhere'. We also tested a mean aggregator in the temporal model, and it collapsed in two of three seeds." },
@@ -259,7 +251,6 @@ window.TALK = {
   },
   {
    "title": "Speed and reproducibility", "who": "manav", "secs": 40,
-   "cue": "Code: open smokesentry/encoder/latency.py.",
    "say": [
     "Is it fast enough? The full pipeline takes 51 milliseconds per frame on a laptop GPU, and just over a second on my Apple laptop's CPU. A new frame only arrives every 60 seconds, so even a laptop keeps up.",
     "We also double-checked our own work: we recomputed all 120 metrics files from the saved predictions, and a fresh clone passes all 313 tests. The trained models are saved as checkpoints on our shared Drive."
@@ -283,7 +274,6 @@ window.TALK = {
   },
   {
    "title": "Teamwork", "who": "manav", "secs": 35,
-   "cue": "Optional: show CONTEXT.md, .github/CODEOWNERS and .github/workflows/ci.yml in VS Code.",
    "say": [
     "On teamwork: one GitHub repo, 146 commits and 42 merged pull requests, with CI running 313 tests on each one.",
     "Every task had an ID in our sprint plan, its own branch and pull request, a status entry in CONTEXT.md, and a teammate's review before merging."

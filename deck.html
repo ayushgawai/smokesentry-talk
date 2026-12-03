@@ -356,22 +356,37 @@ a{color:#c2410c}
   </div>
 </section>
 
-<!-- 8 Code walkthrough map -->
+<!-- 8 Code walkthrough -->
 <section class="slide" data-who="ayush">
   <div class="kicker a">Code walkthrough · live in VS Code</div>
-  <h2 class="a" style="--d:.1">Four stops, <span class="em">in talk order</span>.</h2>
-  <svg class="abs" style="left:88px;top:206px;width:1424px;height:40px;overflow:visible" viewBox="0 0 1424 40">
-    <line x1="170" y1="20" x2="1254" y2="20" stroke="rgba(100,116,139,.45)" stroke-width="3" class="draw" style="--len:1100;--d:.4"/>
-    <circle r="9" fill="#ff7a30" class="travel" style="offset-path:path('M170 20 H1254');--d:1.6"/>
-    <circle cx="170" cy="20" r="13" fill="#fff" stroke="#14b8a6" stroke-width="5" class="a z" style="--d:0.5"/>
-    <circle cx="531" cy="20" r="13" fill="#fff" stroke="#d97706" stroke-width="5" class="a z" style="--d:0.75"/>
-    <circle cx="893" cy="20" r="13" fill="#fff" stroke="#db2777" stroke-width="5" class="a z" style="--d:1.0"/>
-    <circle cx="1254" cy="20" r="13" fill="#fff" stroke="#2563eb" stroke-width="5" class="a z" style="--d:1.25"/>
-  </svg>
-  <div id="codestops" style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:96px"></div>
-  <div class="a" style="--d:2.6;display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;justify-content:center">
+  <h2 class="a" style="--d:.1">Two functions that <span class="em">matter most</span>.</h2>
+  <div class="row" style="margin-top:48px;gap:30px">
+    <div class="card a" style="--d:.4;flex:1;padding:32px 34px;border-top:5px solid var(--ember)">
+      <div class="lbl">1 · the deep-learning core</div>
+      <div class="mono" style="font-size:22px;margin-top:14px;color:var(--ink)">smokesentry/temporal/models.py</div>
+      <div class="mono em" style="font-size:30px;margin-top:6px;font-weight:700">TileTemporal.forward</div>
+      <div style="display:flex;align-items:center;gap:8px;margin-top:30px;white-space:nowrap">
+        <span class="chip mono a f" style="--d:1">[B, T, 45, D]</span><span class="a f" style="--d:1.2;color:var(--ember);font-size:24px">→</span>
+        <span class="chip a f" style="--d:1.4">per tile + Δt</span><span class="a f" style="--d:1.6;color:var(--ember);font-size:24px">→</span>
+        <span class="chip a f" style="--d:1.8">GRU</span><span class="a f" style="--d:2;color:var(--ember);font-size:24px">→</span>
+        <span class="chip mono a f" style="--d:2.2">[B, 45, d]</span>
+      </div>
+      <p style="margin-top:26px;font-size:20px">Each tile's last 8 frames, plus the real time between them, go through one shared GRU.</p>
+    </div>
+    <div class="card a" style="--d:.7;flex:1;padding:32px 34px;border-top:5px solid var(--ayush)">
+      <div class="lbl">2 · the alarm rule</div>
+      <div class="mono" style="font-size:22px;margin-top:14px;color:var(--ink)">smokesentry/temporal/alarm.py</div>
+      <div class="mono" style="font-size:30px;margin-top:6px;font-weight:700;color:var(--ayush)">alarm_mask</div>
+      <div style="display:flex;align-items:flex-end;gap:10px;height:90px;margin-top:22px;position:relative">
+        <div class="abs" style="left:0;right:0;bottom:45px;border-top:2px dashed rgba(15,23,42,.35)"></div>
+        <span class="abs" style="right:0;bottom:50px;font:600 14px 'Space Grotesk';color:var(--dim)">θ</span>
+        <div class="vbar" style="--d:1.0;width:34px;height:8px;border-radius:5px;background:rgba(100,116,139,.45)"></div><div class="vbar" style="--d:1.12;width:34px;height:13px;border-radius:5px;background:rgba(100,116,139,.45)"></div><div class="vbar" style="--d:1.24;width:34px;height:52px;border-radius:5px;background:#f59e0b"></div><div class="vbar" style="--d:1.3599999999999999;width:34px;height:10px;border-radius:5px;background:rgba(100,116,139,.45)"></div><div class="vbar" style="--d:1.48;width:34px;height:17px;border-radius:5px;background:rgba(100,116,139,.45)"></div><div class="vbar" style="--d:1.6;width:34px;height:83px;border-radius:5px;background:var(--ember)"></div><div class="vbar" style="--d:1.72;width:34px;height:88px;border-radius:5px;background:var(--ember)"></div><div class="vbar" style="--d:1.8399999999999999;width:34px;height:88px;border-radius:5px;background:var(--ember)"></div><div class="vbar" style="--d:1.96;width:34px;height:86px;border-radius:5px;background:var(--ember)"></div><div class="vbar" style="--d:2.08;width:34px;height:88px;border-radius:5px;background:var(--ember)"></div>
+      </div>
+      <p style="margin-top:22px;font-size:20px">Alarm when p(smoke) ≥ θ for k frames in a row. Evaluation and the app share this one function.</p>
+    </div>
+  </div>
+  <div class="a" style="--d:2.6;display:flex;gap:14px;margin-top:34px;flex-wrap:wrap;justify-content:center">
     <span class="chip mono" style="font-size:16px"><i style="background:#16a34a"></i>github.com/NAMAN-CHHEDA/smokesentry · public</span>
-    <span class="chip"><i></i>contracts.py checks every file passed between stages</span>
     <span class="chip"><i></i>313 tests · ruff + pytest in CI</span>
   </div>
 </section>
@@ -724,7 +739,7 @@ a{color:#c2410c}
   <div class="kicker">Appendix · rubric criteria and evidence</div>
   <table class="t" style="margin-top:16px;font-size:15.5px">
     <tr><th style="width:230px">Criterion</th><th style="width:470px">How</th><th>Evidence</th></tr>
-    <tr><td>Code walkthrough</td><td>Slide 8 map, then each speaker opens their files in VS Code</td><td class="mono" style="font-size:13px">github.com/NAMAN-CHHEDA/smokesentry</td></tr>
+    <tr><td>Code walkthrough</td><td>Slide 8: two key functions, live in VS Code</td><td class="mono" style="font-size:13px">github.com/NAMAN-CHHEDA/smokesentry</td></tr>
     <tr><td>Presentation · timing</td><td>Fixed speaker order, per-slide timers</td><td class="mono" style="font-size:13px">raw.githack.com/ayushgawai/smokesentry-talk/main/presenter.html</td></tr>
     <tr><td>Discussion / Q&amp;A</td><td>Prepared answers per slide</td><td class="mono" style="font-size:13px">raw.githack.com/ayushgawai/smokesentry-talk/main/guide.html</td></tr>
     <tr><td>Demo</td><td>Slide 7: live replay app + backup video</td><td class="mono" style="font-size:13px">youtu.be/-1KdbJYoFGY</td></tr>
@@ -884,17 +899,6 @@ $('metricchips').innerHTML=['ROC-AUC','Average precision','Precision','Recall','
 $('teamflow').innerHTML=[['Task ID','sprint plan'],['Branch','one per task'],['Pull request','+ status row'],['CI','ruff · pytest'],['Review','teammate'],['Merge','✓']].map(([a,b],i,arr)=>
   `<div class="card a" style="--d:${1+i*.25};flex:1;text-align:center;padding:30px 10px${i===arr.length-1?';border-color:rgba(74,222,128,.55)':''}"><div class="cap ${i===arr.length-1?'good':''}" style="font-size:22px">${a}</div><div class="sub">${b}</div></div>`+
   (i<arr.length-1?`<div class="a" style="--d:${1.1+i*.25};width:44px;display:grid;place-items:center;color:var(--ember);font-size:28px">→</div>`:'')).join('');
-
-// --- code walkthrough map: the files each speaker opens, in talk order
-$('codestops').innerHTML=[
- ['ayush','Ayush · right now',[['data/tiling.py','frame_to_tiles'],['temporal/alarm.py','alarm_mask'],['eval/run_eval.py','--tune-on-val']]],
- ['naman','Naman · in his part',[['temporal/models.py','TileTemporal.forward'],['eval/operating_points.py','collapsed-run flag']]],
- ['mansi','Mansi · in her part',[['detector/train.py','YOLO11s fine-tune'],['explain/gradcam.py','frame_heatmap'],['explain/pointing.py','pointing_hit']]],
- ['manav','Manav · in his part',[['encoder/models.py','DinoV2Tile'],['encoder/train.py','mil_pool'],['encoder/latency.py','timing harness']]]
-].map(([w,h,files],i)=>`<div class="card a" style="--d:${.7+i*.3};border-top:5px solid ${COLORS[w]};padding:22px 22px">
-  <div class="cap" style="color:${COLORS[w]};font-size:21px">${h}</div>
-  ${files.map(([f,fn],j)=>`<div class="a f" style="--d:${1+i*.3+j*.12};margin-top:14px"><div class="mono" style="font-size:15.5px;color:var(--ink)">smokesentry/${f}</div><div class="sub mono" style="font-size:13.5px">→ ${fn}</div></div>`).join('')}
-</div>`).join('');
 
 // --- speaker badges, numbers, progress
 const prog=$('prog');
