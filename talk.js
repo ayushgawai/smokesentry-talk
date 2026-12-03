@@ -17,7 +17,7 @@ window.TALK = {
   /* ================= AYUSH ================= */
   {
    "title": "Title", "who": "ayush", "secs": 30,
-   "cue": "Before starting: replay app running at http://127.0.0.1:8000 in a browser tab, and VS Code open with two tabs: smokesentry/temporal/models.py (line 66) and smokesentry/temporal/alarm.py (line 12).",
+   "cue": "Before starting: replay app running at http://127.0.0.1:8000 in a browser tab, and VS Code open with five tabs: encoder/models.py, encoder/train.py, temporal/models.py, temporal/alarm.py, eval/run_eval.py (lines on slide 8).",
    "say": [
     "Hi everyone, we're Group 6, and this is SmokeSentry.",
     "I'm Ayush, and I'll hand over to Naman, then Mansi, then Manav.",
@@ -110,19 +110,23 @@ window.TALK = {
    ]
   },
   {
-   "title": "Code walkthrough", "who": "ayush", "secs": 50,
-   "cue": "Switch to VS Code (two tabs already open). Tab 1: smokesentry/temporal/models.py, line 66, TileTemporal.forward. Tab 2: smokesentry/temporal/alarm.py, line 12, alarm_mask. Then back to the deck.",
+   "title": "Code walkthrough", "who": "ayush", "secs": 120,
+   "cue": "Switch to VS Code. Five tabs open, left to right: (1) smokesentry/encoder/models.py → line 79 DinoV2Tile (forward at 108). (2) smokesentry/encoder/train.py → line 83 mil_pool (the max is line 87). (3) smokesentry/temporal/models.py → line 71 TileTemporal.forward (dt appended at 84, GRU at 94); then line 160 SmokeSentryHead.forward. (4) smokesentry/temporal/alarm.py → line 15 alarm_mask. (5) smokesentry/eval/run_eval.py → line 125 tune_on_val (choose_operating_point at 140). About 20 seconds per tab, then back to the deck.",
    "say": [
-    "A quick look at the code, just the two functions that matter most.",
-    "First, models.py, the forward pass of our temporal model. The input is eight frames of features for all 45 tiles. We turn each tile into its own sequence, add the real time gap between frames, and run one shared GRU. Out comes one vector per tile.",
-    "Second, alarm.py. This is the whole alarm rule: the score has to stay above theta for k frames in a row. The evaluation and the app both call this exact function, so the demo matches our reported numbers.",
+    "Let me show you the code quickly, following one frame through the system.",
+    "Tab one, encoder models, line 79: DinoV2Tile. This is our tile encoder. It loads DINOv2, pretrained by Meta, and freezes it. A tile is cut into 16 by 16 patches, goes through 12 transformer blocks, and comes out as 384 numbers. Because it's frozen, we run it once and cache those features.",
+    "Tab two, encoder train, line 83: mil_pool. Our labels only say whether the whole frame has smoke, not which tile. So the frame score is just the max over the 45 tile scores, line 87, and the loss compares that with the frame label. That's how the model learns where smoke is with no tile labels.",
+    "Tab three, temporal models, line 71: this is our main logic, the temporal model. Each tile's last eight frames become a sequence. At line 84 we append the real time gap between frames, and at line 94 one shared GRU reads every tile. And down at line 160, the full model is just two steps: the temporal part, then a transformer that mixes the 45 tiles into one smoke score.",
+    "Tab four, alarm, line 15: alarm_mask. It turns probabilities into an alarm: the score has to stay above theta for k frames in a row. The evaluation and the app both use this one function.",
+    "And tab five, run_eval, line 125: tune_on_val. Every setting, the threshold, theta and k, is picked here on validation only, and test is scored once with those frozen values.",
     "That's the system end to end. Naman will now show what the temporal models actually bought us."
    ],
    "handoff": "→ Naman: \"…what the temporal models actually bought us.\"",
    "qa": [
     { "q": "How is the code organized?", "a": "One package, smokesentry/, with a folder per stage: data, encoder, temporal, detector, explain, eval, app. Each folder has an owner in CODEOWNERS, and contracts.py checks every file one stage writes for another." },
     { "q": "How do you test it?", "a": "313 pytest tests that run on CPU on fake data, plus ruff. CI runs both on every pull request, and a PR can't merge if they fail." },
-    { "q": "Where is the CfC (liquid) version?", "a": "Same forward function: kind='cfc' swaps the GRU for a CfC cell and passes the real time gaps as its timespans." }
+    { "q": "Where is the CfC (liquid) version?", "a": "Same forward function: kind='cfc' swaps the GRU for a CfC cell and passes the real time gaps as its timespans." },
+    { "q": "Why max and not mean in mil_pool?", "a": "With the mean, one small smoky tile among 45 clear ones is drowned out. The max says 'at least one tile has smoke', which is exactly what the frame label means." }
    ]
   },
   /* ================= NAMAN ================= */
